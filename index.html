@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mysterious Journey</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f5f0e8;--ink:#2a2018;--faded:#8a7a6a;--accent:#c44;--blue:#4a6fa5;--green:#5a8a5a;--gold:#c8a84b;--purple:#7a4a9a;--dino:#8a6a2a;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow:hidden;background:#1a1410;}
+body{font-family:'Lora',serif;touch-action:manipulation;}
+#screen-title{position:fixed;inset:0;background:#1a1410;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100;}
+.title-globe{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e8f4ff,#a8c8e8 40%,#6888b8 70%,#3a5888);box-shadow:0 0 40px rgba(100,150,220,.4),inset -10px -10px 20px rgba(0,0,0,.3);margin-bottom:24px;animation:globeFloat 3s ease-in-out infinite;position:relative;overflow:hidden;}
+.title-globe::after{content:'';position:absolute;inset:0;border-radius:50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='35' cy='45' r='4' fill='%23fff' opacity='.6'/%3E%3Ccircle cx='55' cy='60' r='3' fill='%23fff' opacity='.4'/%3E%3Ccircle cx='75' cy='50' r='5' fill='%23fff' opacity='.5'/%3E%3Ccircle cx='45' cy='70' r='3' fill='%23fff' opacity='.3'/%3E%3Ccircle cx='85' cy='70' r='4' fill='%23fff' opacity='.4'/%3E%3C/svg%3E");}
+@keyframes globeFloat{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-8px) rotate(2deg);}}
+.title-name{font-family:'Special Elite',cursive;font-size:clamp(2.2rem,8vw,3.8rem);color:#e8d8b8;letter-spacing:.05em;margin-bottom:40px;text-shadow:0 0 30px rgba(200,168,75,.4);}
+.title-btn{font-family:'Special Elite',cursive;background:none;border:2px solid #c8a84b;color:#c8a84b;padding:12px 32px;font-size:1rem;cursor:pointer;letter-spacing:.1em;transition:all .2s;border-radius:2px;}
+.title-btn:hover{background:#c8a84b22;transform:translateY(-1px);}
+#screen-create{position:fixed;inset:0;background:#1a1410;display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;z-index:100;overflow-y:auto;}
+.create-box{max-width:480px;width:100%;background:#221c14;border:1px solid #4a3a2a;border-radius:8px;padding:28px 24px;}
+.create-title{font-family:'Special Elite',cursive;color:#e8d8b8;font-size:1.4rem;margin-bottom:4px;}
+.create-sub{color:#6a5a4a;font-size:.82rem;font-style:italic;margin-bottom:20px;}
+.field-label{color:#c8a84b;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;margin-top:14px;display:block;}
+.text-input{width:100%;background:#1a1410;border:1px solid #4a3a2a;color:#e8d8b8;font-family:'Lora',serif;font-size:1rem;padding:10px 12px;border-radius:4px;outline:none;}
+.text-input:focus{border-color:#c8a84b;}
+.gender-row{display:flex;gap:8px;margin-top:6px;}
+.gender-btn{flex:1;padding:9px;background:#1a1410;border:1px solid #4a3a2a;color:#8a7a6a;font-family:'Lora',serif;font-size:.9rem;cursor:pointer;border-radius:4px;transition:all .15s;}
+.gender-btn.sel{border-color:#c8a84b;color:#c8a84b;background:#c8a84b11;}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.skill-btn{padding:10px 8px;background:#1a1410;border:1px solid #4a3a2a;color:#8a7a6a;font-family:'Lora',serif;font-size:.82rem;cursor:pointer;border-radius:4px;transition:all .15s;text-align:center;line-height:1.3;}
+.skill-btn .skill-icon{font-size:1.2rem;display:block;margin-bottom:3px;}
+.skill-btn.sel{border-color:#c8a84b;color:#c8a84b;background:#c8a84b11;}
+.skill-btn small{font-size:.68rem;color:#6a5a4a;display:block;margin-top:2px;}
+.start-game-btn{width:100%;margin-top:20px;padding:13px;background:#c8a84b;color:#1a1410;font-family:'Special Elite',cursive;font-size:1rem;border:none;border-radius:4px;cursor:pointer;letter-spacing:.08em;transition:all .15s;}
+.start-game-btn:hover{background:#d8b85b;}
+.start-game-btn:disabled{opacity:.3;cursor:default;}
+#screen-game{position:fixed;inset:0;display:none;flex-direction:column;background:#1a1410;}
+.top-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#120e0a;border-bottom:1px solid #3a2a1a;flex-shrink:0;gap:8px;}
+.location-display{font-family:'Special Elite',cursive;color:#c8a84b;font-size:.85rem;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.timeline-badge{font-family:'Courier Prime',monospace;font-size:.68rem;padding:3px 8px;border-radius:12px;font-weight:700;letter-spacing:.05em;flex-shrink:0;}
+.tl-unknown{background:#3a3028;color:#8a7a6a;border:1px solid #4a3a2a;}
+.tl-1993{background:#c44422;color:#fff;}
+.tl-2004{background:#4a6fa5;color:#fff;}
+.tl-dino{background:#7a5a1a;color:#f0d080;}
+.tl-2099{background:#2a4a6a;color:#80c8f0;}
+.tl-fold{background:#5a2a7a;color:#d0a0f0;}
+.inventory-btn{background:none;border:1px solid #4a3a2a;color:#8a7a6a;padding:5px 10px;font-family:'Courier Prime',monospace;font-size:.72rem;cursor:pointer;border-radius:4px;flex-shrink:0;}
+.inventory-btn:hover{border-color:#c8a84b;color:#c8a84b;}
+.scene-area{flex:1;position:relative;overflow:hidden;}
+#scene-svg{width:100%;height:100%;display:block;}
+.hotspot{position:absolute;cursor:pointer;border-radius:4px;transition:background .15s;}
+.hotspot:hover,.hotspot:active{background:rgba(200,168,75,.15);}
+.hotspot-label{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#1a1410cc;color:#c8a84b;font-size:.65rem;padding:2px 6px;border-radius:3px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;font-family:'Courier Prime',monospace;}
+.hotspot:hover .hotspot-label{opacity:1;}
+.text-area{background:#120e0a;border-top:1px solid #3a2a1a;padding:10px 14px;flex-shrink:0;min-height:90px;max-height:160px;overflow-y:auto;position:relative;}
+.narr-text{font-family:'Lora',serif;font-size:.88rem;color:#d0c0a8;line-height:1.65;font-style:italic;}
+.narr-text b{font-style:normal;color:#e8d8b8;}
+.choice-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.choice-btn{background:#1a1410;border:1px solid #4a3a2a;color:#c8b890;font-family:'Lora',serif;font-size:.8rem;padding:6px 12px;cursor:pointer;border-radius:4px;transition:all .15s;flex-shrink:0;}
+.choice-btn:hover{border-color:#c8a84b;color:#e8d8b8;}
+.nav-bar{display:flex;gap:6px;padding:8px 12px;background:#120e0a;border-top:1px solid #3a2a1a;flex-shrink:0;flex-wrap:wrap;}
+.nav-btn{flex:1;min-width:70px;padding:8px 4px;background:#1a1410;border:1px solid #4a3a2a;color:#8a7a6a;font-family:'Special Elite',cursive;font-size:.72rem;cursor:pointer;border-radius:4px;text-align:center;transition:all .15s;letter-spacing:.04em;}
+.nav-btn:hover:not(:disabled){border-color:#c8a84b;color:#c8a84b;}
+.nav-btn:disabled{opacity:.25;cursor:default;}
+#inventory-overlay{position:fixed;inset:0;background:#000a;z-index:200;display:none;align-items:flex-end;justify-content:center;}
+#inventory-overlay.open{display:flex;}
+.inv-panel{background:#1a1410;border-top:2px solid #c8a84b;border-radius:12px 12px 0 0;width:100%;max-width:500px;padding:16px;max-height:70vh;overflow-y:auto;}
+.inv-title{font-family:'Special Elite',cursive;color:#c8a84b;font-size:1.1rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;}
+.inv-close{background:none;border:none;color:#8a7a6a;font-size:1.2rem;cursor:pointer;padding:4px 8px;}
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;}
+.inv-item{background:#221c14;border:1px solid #4a3a2a;border-radius:6px;padding:10px 8px;text-align:center;cursor:pointer;transition:all .15s;}
+.inv-item:hover{border-color:#c8a84b;}
+.inv-item-icon{font-size:1.6rem;display:block;margin-bottom:4px;}
+.inv-item-name{font-family:'Courier Prime',monospace;font-size:.65rem;color:#c8b890;line-height:1.2;}
+.inv-empty{color:#4a3a2a;font-style:italic;font-size:.88rem;text-align:center;padding:20px;}
+.inv-item.usable{border-color:#c8a84b55;animation:itemPulse 2s ease-in-out infinite;}
+@keyframes itemPulse{0%,100%{box-shadow:0 0 0 0 #c8a84b00;}50%{box-shadow:0 0 8px 2px #c8a84b33;}}
+#clue-overlay{position:fixed;inset:0;background:#000a;z-index:200;display:none;align-items:flex-end;justify-content:center;}
+#clue-overlay.open{display:flex;}
+.clue-panel{background:#1a1410;border-top:2px solid var(--purple);border-radius:12px 12px 0 0;width:100%;max-width:500px;padding:16px;max-height:70vh;overflow-y:auto;}
+.clue-entry{border-bottom:1px solid #2a2018;padding:8px 0;font-size:.82rem;color:#c0b090;font-style:italic;line-height:1.5;}
+.clue-entry:last-child{border-bottom:none;}
+#toast{position:fixed;bottom:180px;left:50%;transform:translateX(-50%) translateY(20px);background:#c8a84b;color:#1a1410;font-family:'Special Elite',cursive;font-size:.85rem;padding:8px 18px;border-radius:20px;opacity:0;transition:all .3s;pointer-events:none;z-index:300;white-space:nowrap;max-width:90vw;text-align:center;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.globe-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:500;transition:opacity .4s;}
+.globe-flash.active{animation:flash .8s ease-in-out;}
+@keyframes flash{0%{opacity:0;}30%{opacity:1;}100%{opacity:0;}}
+@supports(padding:max(0px)){.nav-bar{padding-bottom:max(8px,env(safe-area-inset-bottom));}}
+</style>
+</head>
+<body>
+
+<div id="screen-title">
+  <div class="title-globe"></div>
+  <div class="title-name">Mysterious Journey</div>
+  <button class="title-btn" onclick="showCreate()">BEGIN</button>
+</div>
+
+<div id="screen-create">
+  <div class="create-box">
+    <div class="create-title">Who are you?</div>
+    <div class="create-sub">This matters. Probably. Maybe. It definitely matters for the locked doors.</div>
+    <label class="field-label">Your name</label>
+    <input class="text-input" id="player-name" placeholder="e.g. Jordan, Sam, Dr. Weird..." maxlength="20">
+    <label class="field-label">Gender / pronoun vibes</label>
+    <div class="gender-row">
+      <button class="gender-btn" onclick="setGender('he/him',this)">He / Him</button>
+      <button class="gender-btn" onclick="setGender('she/her',this)">She / Her</button>
+      <button class="gender-btn" onclick="setGender('they/them',this)">They / Them</button>
+    </div>
+    <label class="field-label">One special skill</label>
+    <div class="skill-grid">
+      <button class="skill-btn" onclick="setSkill('lockpick',this)"><span class="skill-icon">🔓</span>Lock Picking<small>Opens things that don't want to be opened</small></button>
+      <button class="skill-btn" onclick="setSkill('humor',this)"><span class="skill-icon">😄</span>Sense of Humor<small>People (and dinosaurs) like you more</small></button>
+      <button class="skill-btn" onclick="setSkill('fixer',this)"><span class="skill-icon">🔧</span>Fixing Things<small>Broken stuff becomes useful stuff</small></button>
+      <button class="skill-btn" onclick="setSkill('science',this)"><span class="skill-icon">🔬</span>Science Brain<small>Reads notes. Understands weird things.</small></button>
+    </div>
+    <button class="start-game-btn" id="start-btn" disabled onclick="startGame()">Let's go. I have a mystery to solve.</button>
+  </div>
+</div>
+
+<div id="screen-game">
+  <div class="top-bar">
+    <div class="location-display" id="location-display">The House — Unknown</div>
+    <div class="timeline-badge tl-unknown" id="timeline-badge">???</div>
+    <button class="inventory-btn" onclick="toggleInventory()">🎒 Items</button>
+    <button class="inventory-btn" onclick="toggleClues()">🔍 Clues</button>
+  </div>
+  <div class="scene-area" id="scene-area">
+    <svg id="scene-svg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="hotspot-container"></div>
+  </div>
+  <div class="text-area" id="text-area">
+    <div class="narr-text" id="narr-text">...</div>
+    <div class="choice-row" id="choice-row"></div>
+  </div>
+  <div class="nav-bar" id="nav-bar"></div>
+</div>
+
+<div id="inventory-overlay">
+  <div class="inv-panel" onclick="event.stopPropagation()">
+    <div class="inv-title">Your Stuff<button class="inv-close" onclick="toggleInventory()">✕</button></div>
+    <div class="inv-grid" id="inv-grid"></div>
+  </div>
+</div>
+
+<div id="clue-overlay">
+  <div class="clue-panel" onclick="event.stopPropagation()">
+    <div class="inv-title" style="color:var(--purple)">🔍 Things You've Noticed<button class="inv-close" onclick="toggleClues()">✕</button></div>
+    <div id="clue-list"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div class="globe-flash" id="globe-flash"></div>
+<script>
+var P = {
+  name:'', pronoun:'they/them', skill:'',
+  inventory:[], clues:[], flags:{},
+  timeline:'unknown', location:'living_room',
+  solvedMysteries:[], alexClueCount:0
+};
+
+function pr(he,she,they){if(P.pronoun==='he/him')return he;if(P.pronoun==='she/her')return she;return they;}
+function pname(){return P.name||'You';}
+
+function showCreate(){document.getElementById('screen-title').style.display='none';document.getElementById('screen-create').style.display='flex';}
+function setGender(g,btn){P.pronoun=g;document.querySelectorAll('.gender-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');checkReady();}
+function setSkill(s,btn){P.skill=s;document.querySelectorAll('.skill-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');checkReady();}
+function checkReady(){var nm=document.getElementById('player-name').value.trim();document.getElementById('start-btn').disabled=!(nm&&P.pronoun&&P.skill);}
+document.getElementById('player-name').addEventListener('input',checkReady);
+function startGame(){P.name=document.getElementById('player-name').value.trim();document.getElementById('screen-create').style.display='none';document.getElementById('screen-game').style.display='flex';goTo('living_room');}
+
+var ITEMS={
+  snow_globe:{name:'Snow Globe',icon:'🔮',desc:'A snow globe. The snow inside falls upward. Weird. Shake it to travel.',usable:true},
+  vhs_tape:{name:'Unlabeled VHS',icon:'📼',desc:'Black VHS tape. Someone scratched "DO NOT WATCH" into the plastic.',usable:false},
+  answering_machine_tape:{name:'Answering Machine Tape',icon:'📟',desc:'A tiny cassette. The message cuts off at the worst possible moment.',usable:false},
+  red_keycard:{name:'Red Keycard',icon:'🔴',desc:'A red keycard that says "CHEN LAB — ACCESS B" on the back.',usable:true},
+  burned_cd:{name:'Burned CD',icon:'💿',desc:'"A.C. Mixtape Vol. 3" in Sharpie. Coordinates scratched into the underside.',usable:false},
+  kids_drawing:{name:"Kid's Drawing",icon:'🎨',desc:'A crayon drawing of a house. "Alex C., age 8." The house has an extra door.',usable:false},
+  gerald_tooth:{name:"Gerald's Tooth",icon:'🦷',desc:'A dinosaur tooth, given to you by Gerald. Gerald is a raptor. Gerald is your friend now.',usable:true},
+  fold_mirror:{name:'The Fold Mirror',icon:'🪞',desc:'Shows everything slightly wrong. Your reflection winks when you don\'t.',usable:true},
+  time_log_1993:{name:'Time Log (1993)',icon:'📓',desc:'"The globe needs three anchors. I left them in: 1993, the old time, and the place between." — A.C.',usable:false},
+  time_log_2004:{name:'Time Log (2004)',icon:'📔',desc:'"Gerald tried to eat the globe again. Wrote him a stern note. He seemed to understand."',usable:false},
+  razr_phone:{name:'Motorola Razr',icon:'📱',desc:'A flip phone. 47 missed calls from "HOME." The voicemail is full.',usable:true},
+  surge_can:{name:'Surge Can',icon:'🥤',desc:'An unopened can of Surge. You decide not to examine the expiration date.',usable:false},
+  plant_sample:{name:'Weird Plant Sample',icon:'🌿',desc:'A plant from 65 million years ago. No modern botanist has ever seen this species.',usable:false},
+  return_code:{name:'Return Code',icon:'📋',desc:'"To come home: Gerald\'s tooth at the anchor point. Say goodbye to Gerald. He\'s sensitive. — A.C."',usable:false},
+};
+
+function hasItem(id){return P.inventory.includes(id);}
+function addItem(id){if(!hasItem(id)){P.inventory.push(id);toast('Got: '+ITEMS[id].name+' '+ITEMS[id].icon);}}
+function addClue(text,alexRelated){if(!P.clues.includes(text)){P.clues.push(text);if(alexRelated)P.alexClueCount++;}}
+
+var ROOMS={};
+
+ROOMS.living_room={
+  title:'The House — Living Room',timeline:'unknown',bg:drawLivingRoom,
+  hotspots:[
+    {id:'tv',label:'Old TV',x:8,y:30,w:22,h:30,action:'examine_tv'},
+    {id:'shelf',label:'Bookshelf',x:72,y:25,w:20,h:50,action:'examine_shelf'},
+    {id:'window',label:'Window',x:40,y:20,w:20,h:30,action:'examine_window'},
+    {id:'couch',label:'Couch',x:25,y:55,w:45,h:25,action:'examine_couch'},
+    {id:'door_outside',label:'Front Door',x:85,y:45,w:12,h:35,action:'go_outside_attempt'},
+  ],
+  nav:[{label:'Kitchen',room:'kitchen'},{label:'Upstairs',room:'upstairs_hall'},{label:'Basement ↓',room:'basement'}],
+  entry:function(){
+    if(!P.flags.living_room_first){P.flags.living_room_first=true;narr(`${pname()} woke up on a couch that isn't ${pr('his','her','their')} couch, in a house that may or may not be familiar, in a year that is currently anyone's guess.<br><br>The TV is off. The room smells like someone was just here. On the coffee table: a snow globe, a TV remote, and what appears to be a half-eaten bag of Doritos.<br><br>The Doritos are Cool Ranch. That's a clue. Probably.`);}
+    else{narr(`The living room. Still mysteriously cozy. The snow globe sits on the coffee table, quietly being impossible.`);}
+  },
+  actions:{
+    examine_tv:function(){
+      if(!P.flags.tv_checked){P.flags.tv_checked=true;
+        narr(`The TV is off. It's one of those big boxy ones with the rounded screen. There's a VHS slot in the front. The clock on the VCR is blinking 12:00, which tells you absolutely nothing about the actual time.<br><br>There's a faded sticker on the side that says <b>"Property of A. Chen"</b>.`);
+        addClue('The TV says "Property of A. Chen" on a sticker.',true);
+        choices([{text:"Look at the shelf nearby",action:()=>runAction('living_room','examine_shelf')},{text:'Leave it',action:()=>ROOMS.living_room.entry()}]);
+      }else{narr(`It's still a TV. "Property of A. Chen." Still blinking 12:00.`);choices([]);}
+    },
+    examine_shelf:function(){
+      if(!P.flags.shelf_checked){P.flags.shelf_checked=true;
+        narr(`The bookshelf accumulates stuff. Books, trinkets, and on the middle shelf: an unlabeled VHS tape with <b>"DO NOT WATCH"</b> scratched into it.`);
+        choices([
+          {text:'Take the VHS tape',action:()=>{addItem('vhs_tape');narr(`${pname()} takes the tape. "DO NOT WATCH." Right.`);choices([]);}},
+          {text:'Look at the books',action:()=>{narr(`Books: a dog-eared Jurassic Park novel, a bird field guide, and encyclopedia P-Q. Between them: a crayon drawing.`);choices([{text:'Take the drawing',action:()=>{addItem('kids_drawing');addClue('"Alex C., age 8" — a child drew this house with an extra door.',true);narr(`Alex C., age 8. The house in the drawing has a door that doesn't exist yet.`);choices([]);}}]);}},
+          {text:'Leave it',action:()=>ROOMS.living_room.entry()}
+        ]);
+      }else{
+        narr(`You've seen the shelf. The VHS tape ${hasItem('vhs_tape')?'is in your bag':'is still there, daring you'}.`);
+        if(!hasItem('vhs_tape'))choices([{text:'Take the VHS',action:()=>{addItem('vhs_tape');narr(`Fine. You take it.`);choices([]);}}]);
+        else choices([]);
+      }
+    },
+    examine_window:function(){narr(`You look out the window. A neighborhood — houses, street, trees. Everything looks <i>slightly</i> like a movie set. Deliberately normal.<br><br>You can't tell what year it is from outside.`);addClue('The neighborhood looks deliberately, suspiciously normal.',false);choices([]);},
+    examine_couch:function(){
+      if(!P.flags.couch_checked){P.flags.couch_checked=true;
+        narr(`The couch is comfortable. An indent where someone sits regularly. On the cushion: a receipt from "Pete's Diner" and a single Cool Ranch Dorito.<br><br>The receipt is from <b>this address</b>. Date on the receipt is... smudged. Of course.`);
+        addClue("A diner receipt — address matches this house, date smudged.",false);
+        if(!hasItem('snow_globe')&&!P.flags.globe_noticed){P.flags.globe_noticed=true;
+          setTimeout(()=>{narr(`Oh. And on the coffee table — a snow globe. The snow inside is falling <i>upward</i>. Slowly. Like it knows you're watching.`);choices([{text:'Pick up the snow globe',action:()=>{addItem('snow_globe');addClue('The snow globe: snow falls upward. Shaking it seems significant.',true);narr(`You pick it up. It's warm. The snow spirals upward, pauses, spirals again.<br>Something about this object feels like a question mark wearing a very small hat.`);choices([]);}}]);},400);
+        }
+      }else{narr(`You've checked the couch. Still couch-shaped.`);choices([]);}
+    },
+    go_outside_attempt:function(){
+      if(!hasItem('snow_globe')){narr(`You try the front door. It's unlocked. But something stops you — look around more first.`);choices([]);}
+      else if(!P.flags.outside_unlocked){narr(`You step outside. The neighborhood is quiet. Too quiet.`);P.flags.outside_unlocked=true;setTimeout(()=>goTo('neighborhood'),800);}
+      else{goTo('neighborhood');}
+    }
+  }
+};
+
+ROOMS.kitchen={
+  title:'The House — Kitchen',timeline:'unknown',bg:drawKitchen,
+  hotspots:[
+    {id:'fridge',label:'Refrigerator',x:5,y:20,w:20,h:55,action:'examine_fridge'},
+    {id:'counter',label:'Counter',x:30,y:40,w:40,h:20,action:'examine_counter'},
+    {id:'calendar',label:'Calendar',x:75,y:15,w:18,h:28,action:'examine_calendar'},
+    {id:'radio',label:'Radio',x:72,y:42,w:18,h:18,action:'examine_radio'},
+  ],
+  nav:[{label:'Living Room',room:'living_room'},{label:'Backyard',room:'backyard'}],
+  entry:function(){narr(`The kitchen. Whoever lives here keeps it clean-ish. A coffee mug in the sink. A calendar on the wall with torn dates. A radio on the counter.`);},
+  actions:{
+    examine_fridge:function(){narr(`You open the fridge. Inside: two cans of Surge, an apple, and a Post-it: <b>"Remember: the basement is the anchor. — A"</b>.<br><br>You take a Surge.`);addItem('surge_can');addClue('"The basement is the anchor." — left in the fridge by A.',true);choices([]);},
+    examine_counter:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`On the counter: Doritos, a Nintendo controller with a fraying cord, and a notepad: <b>"CALL BEFORE 9PM — JEN"</b>. Below that: <b>"Don't call Jen. Call Alex."</b>`);addClue('"Don\'t call Jen. Call Alex." — Kitchen notepad, 1993.',true);}
+      else if(t==='2004'){narr(`A Motorola Razr sits on the counter, lit up. 47 missed calls from "HOME."<br><br>You press play on the most recent voicemail: <i>"Alex, it's me, please call back, we don't know where you—"</i> The message cuts off.`);addItem('razr_phone');addClue('A Razr with 47 missed calls. Someone desperately looking for Alex.',true);}
+      else{narr(`A normal counter. Coffee stains. A spoon. A small cactus that's been here for decades.`);}
+      choices([]);
+    },
+    examine_calendar:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`The calendar shows <b>June 1993</b>. Someone circled the 18th: <b>"Jurassic Park — OPENING DAY!!!"</b><br><br>Three exclamation points. It's 1993.`);addClue('The calendar says June 1993.',false);P.flags.know_year_1993=true;setTimeline('1993');}
+      else if(t==='2004'){narr(`The calendar shows <b>March 2004</b>. Someone wrote <b>"Eternal Sunshine — out today!!!"</b> on the 19th.<br><br>Great movie. Great year.`);addClue('The calendar says March 2004.',false);setTimeline('2004');}
+      else{narr(`The calendar is torn. Only the grid remains — no month, no year. Someone didn't want you to know.`);addClue('The calendar has been torn — dates removed.',true);}
+      choices([]);
+    },
+    examine_radio:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`You turn on the radio. A DJ: <b>"...that was Nirvana's In Utero, here on K-ROCK, keeping you company on this fine June evening in 1993!"</b>`);addClue('The radio confirms: June 1993.',false);setTimeline('1993');}
+      else if(t==='2004'){narr(`The radio plays Yellowcard. Then a DJ: <b>"That's 'Ocean Avenue,' you're listening to Z-104 in the spring of 2004."</b>`);setTimeline('2004');}
+      else if(P.flags.radio_broken){
+        if(P.skill==='fixer'){narr(`${pname()} spots a loose wire. ${pr('He','She','They')} reconnects it with a bobby pin and turns it on.<br><br>Static, then: <b>"...the year is 2004, and we're going to play nothing but early 2000s bangers—"</b>`);P.flags.radio_broken=false;setTimeline('2004');}
+        else{narr(`The radio is broken. Just static. ${P.skill==='science'?`${pname()} can see the loose wire but doesn't have tools to fix it.`:`${pname()} tries tapping it. Doesn't work.`}`);}
+      }else{narr(`The radio hums quietly.`);P.flags.radio_broken=true;choices([{text:'Turn it on',action:()=>runAction('kitchen','examine_radio')}]);return;}
+      choices([]);
+    }
+  }
+};
+  ROOMS.basement={
+  title:'The House — Basement',timeline:'unknown',bg:drawBasement,
+  hotspots:[
+    {id:'workbench',label:'Workbench',x:10,y:30,w:35,h:40,action:'examine_workbench'},
+    {id:'shelves',label:'Storage Shelves',x:55,y:20,w:30,h:55,action:'examine_baseshelf'},
+    {id:'locked_box',label:'Locked Box',x:70,y:62,w:18,h:20,action:'examine_locked_box'},
+    {id:'anchor',label:'Glowing Thing',x:22,y:55,w:20,h:25,action:'examine_anchor'},
+  ],
+  nav:[{label:'Living Room ↑',room:'living_room'}],
+  entry:function(){
+    if(!P.flags.basement_first){P.flags.basement_first=true;narr(`The basement smells like sawdust and secrets. A single bare bulb lights the room. There's a workbench covered in tools and papers, some shelving, and — in the corner — something <b>glowing faintly</b>.<br><br>${pname()} decides not to mention the glowing thing to anyone until ${pr('he','she','they')} understand${pr('s','s','')} it.`);}
+    else{narr(`The basement. Still glowing. Still smelling like sawdust and secrets.`);}
+  },
+  actions:{
+    examine_workbench:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`Lab notes scattered across the workbench.<br><br>${P.skill==='science'?`${pname()}'s science brain kicks in. The notes describe a <b>resonance anchor</b> — a device that stabilizes a single point in spacetime. "Three anchors needed. One placed. Two to go. — A.C."`:` Dense equations. ${pname()} can make out: "resonance anchor," "three required," and "— A.C." at the bottom.`}`);addItem('time_log_1993');addClue('Lab notes from A.C. — "resonance anchors." Three needed, one placed in this basement.',true);}
+      else if(t==='2004'){narr(`A newer notebook. One entry: <b>"Gerald tried to eat the globe again. Wrote him a stern note. He seemed to understand. Also: the 1993 anchor is set. Need to leave the 2004 one before I go back."</b>`);addItem('time_log_2004');addClue('A.C.\'s 2004 notes: Gerald tried to eat the globe. Gerald is in the past?',true);P.flags.knows_gerald=true;}
+      else{narr(`A workbench with old tools. A sticker on the underside: <b>"Chen Lab, est. 1991."</b>`);addClue('"Chen Lab, est. 1991" — on the basement workbench.',true);}
+      choices([]);
+    },
+    examine_baseshelf:function(){
+      narr(`Shelves of old stuff. A labeled box: <b>"ALEX — KEEP OUT"</b>. Below the box, mostly hidden: an old photograph.`);
+      choices([
+        {text:'Look at the photo',action:()=>{narr(`The photo shows a person — maybe late twenties — standing in front of <i>this house</i>, holding up a snow globe and grinning. On the back: <b>"Day 1. Globe works. Oh no. — A.C."</b>`);addClue('Photo of A.C. holding the snow globe: "Globe works. Oh no."',true);choices([]);}},
+        {text:'Try to open the KEEP OUT box',action:()=>{
+          if(P.skill==='lockpick'){narr(`${pname()} has it open in four seconds. Inside: a <b>red keycard</b> and a note: "FOR WHEN YOU NEED IT."<br><br>${pname()} takes the keycard.`);addItem('red_keycard');addClue('Red keycard from the KEEP OUT box — "CHEN LAB — ACCESS B."',true);}
+          else{narr(`It's a tiny padlock, the kind that comes with a diary. ${pname()} jiggles it. Nope.`);}
+          choices([]);
+        }}
+      ]);
+    },
+    examine_locked_box:function(){
+      if(hasItem('red_keycard')){narr(`The red keycard opens the lockbox.<br><br>Inside: a folded slip of paper. The handwriting is cheerful.<br><br><b>"To come home: Gerald's tooth at the anchor point. Don't forget to say goodbye to Gerald. He's sensitive. — A.C."</b>`);addItem('return_code');addClue('Return mechanism: Gerald\'s tooth at the anchor point.',true);}
+      else{narr(`A lockbox with a card reader. Something keycard-shaped would open it.`);}
+      choices([]);
+    },
+    examine_anchor:function(){
+      if(!P.flags.anchor_examined){P.flags.anchor_examined=true;
+        narr(`The glowing thing is a small device — about the size of a hockey puck — embedded in the floor. It pulses with a faint blue light.<br><br>${P.skill==='science'?`${pname()} immediately recognizes this as a <b>quantum resonance anchor</b>. It stabilizes a fixed point in spacetime. The globe connects to it. This is how you get home.`:`It hums when ${pname()} gets close. Like it recognizes ${pr('him','her','them')}.`}<br><br>The globe vibrates slightly.`);
+        addClue('The glowing device is a "resonance anchor" — the globe connects to it.',true);
+      }else{narr(`The anchor pulses quietly. The globe hums in response.`);}
+      choices([]);
+    }
+  }
+};
+
+ROOMS.attic={
+  title:'The House — Attic',timeline:'unknown',bg:drawAttic,
+  hotspots:[
+    {id:'boxes',label:'Boxes',x:5,y:35,w:30,h:40,action:'examine_attic_boxes'},
+    {id:'trunk',label:'Old Trunk',x:60,y:40,w:30,h:35,action:'examine_trunk'},
+    {id:'wall_poster',label:'Poster',x:38,y:10,w:24,h:40,action:'examine_poster'},
+  ],
+  nav:[{label:'Upstairs Hall',room:'upstairs_hall'}],
+  entry:function(){narr(`The attic. Dusty, low-ceilinged. A beam of light through a small window catches the dust perfectly.`);},
+  actions:{
+    examine_attic_boxes:function(){narr(`Boxes: "CHILDHOOD." "MISC." "IMPORTANT STUFF (NOT REALLY)." You open one.<br><br>Inside: old cassette tapes, a Magic 8-Ball, and a note: <b>"If you find this, you know what to do. If you don't, the globe will explain. — A.C."</b>`);addClue('"The globe will explain." — A.C. left notes everywhere.',true);choices([]);},
+    examine_trunk:function(){
+      if(!P.flags.trunk_opened){P.flags.trunk_opened=true;
+        narr(`The trunk is old and heavy. Inside: a VHS copy of Jurassic Park, a yearbook from 1993, a burned CD, a silver device, and a hand-drawn neighborhood map with houses circled.`);
+        choices([
+          {text:'Take the yearbook',action:()=>{narr(`In the senior photos: <b>Alex Chen</b>. Quote: "Time is a flat circle. I'm going to fold it into a paper crane. — A.C."<br><br>You now have a name. And a face.`);addClue('Alex Chen — yearbook class of 1993. Quote about folding time.',true);choices([]);}},
+          {text:'Take the neighborhood map',action:()=>{narr(`The map marks three houses with circles and numbers: 1, 2, 3. Each has a note: <i>"check when ready."</i>`);addClue('A map marks three neighborhood houses as important.',false);choices([]); }},
+        ]);
+      }else{narr(`The trunk is open. You've already been through it.`);choices([]);}
+    },
+    examine_poster:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`A <b>Jurassic Park</b> poster — the classic one. Someone wrote at the bottom: <b>"Life, uh, finds a way. You, however, may not. Good luck. — A"</b>`);addClue('Jurassic Park poster: "Life finds a way. You may not." — A.',true);}
+      else if(t==='2004'){narr(`An <b>Eternal Sunshine of the Spotless Mind</b> poster. A sticky note on Jim Carrey's face: <b>"I'd erase this whole adventure if I could. Actually no I wouldn't. Gerald would miss me. — A.C."</b>`);addClue('Eternal Sunshine poster note about Gerald. A.C. would miss him.',true);}
+      else if(t==='fold'){narr(`A poster for <b>"Eternal Darkness of the Spotless Timeline."</b> Tagline: "What if you forgot everything but also remembered everything and also time wasn't real?"<br><br>In this universe, that's a movie. Probably won many awards.`);addClue('In The Fold: "Eternal Darkness of the Spotless Timeline" is a real movie.',false);}
+      else{narr(`A generic landscape poster. Mountains. "PERSEVERANCE" in bold letters. Very 2009 office energy.`);}
+      choices([]);
+    }
+  }
+};
+
+ROOMS.upstairs_hall={
+  title:'The House — Upstairs',timeline:'unknown',bg:drawHallway,
+  hotspots:[
+    {id:'bedroom1',label:'Bedroom 1',x:5,y:30,w:20,h:35,action:()=>goTo('bedroom_1')},
+    {id:'bedroom2',label:'Bedroom 2',x:40,y:30,w:20,h:35,action:()=>goTo('bedroom_2')},
+    {id:'attic_door',label:'Attic',x:75,y:15,w:18,h:20,action:()=>goTo('attic')},
+    {id:'bathroom',label:'Bathroom',x:40,y:65,w:20,h:25,action:'examine_bathroom'},
+  ],
+  nav:[{label:'Downstairs',room:'living_room'}],
+  entry:function(){narr(`The upstairs hall. Doors to two bedrooms, an attic hatch, and a bathroom. The floor creaks in a very specific rhythm.`);},
+  actions:{examine_bathroom:function(){narr(`A regular bathroom. On the mirror in dry-erase marker: <b>"Brush. Floss. Don't forget about the garage. — A"</b>`);addClue('"Don\'t forget about the garage." — A. wrote it on the bathroom mirror.',true);choices([]);}}
+};
+
+ROOMS.bedroom_1={
+  title:"The House — Alex's Room",timeline:'unknown',bg:drawBedroom1,
+  hotspots:[
+    {id:'desk',label:'Desk',x:60,y:20,w:30,h:40,action:'examine_alexdesk'},
+    {id:'bookcase',label:'Bookcase',x:5,y:15,w:22,h:60,action:'examine_alexbooks'},
+    {id:'globe_shelf',label:'Globe Display',x:35,y:8,w:20,h:22,action:'examine_globeshelf'},
+    {id:'door_closet',label:'Closet',x:35,y:60,w:20,h:30,action:'examine_closet'},
+  ],
+  nav:[{label:'Hall',room:'upstairs_hall'}],
+  entry:function(){
+    if(!P.flags.alex_room_first){P.flags.alex_room_first=true;narr(`This room is <i>lived in</i>. Books, notes pinned to a corkboard, a desk with three different notebooks open. It smells like coffee and old paper. A plate on the door says <b>"Alex's Room."</b><br><br>Oh.`);addClue('The first bedroom has a nameplate: "Alex\'s Room."',true);}
+    else{narr(`Alex's room. Still very Alex, whoever Alex is.`);}
+  },
+  actions:{
+    examine_alexdesk:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`Research notes, a physics textbook, and a diagram of something that looks like the basement device. A half-written letter begins: <b>"Dear whoever finds this — I've built something I'm not sure I should have..."</b> It trails off.`);addClue('Alex was writing: "I built something I\'m not sure I should have..."',true);}
+      else if(t==='2004'){narr(`A laptop, open to an email draft: <b>"Subject: Where I've been. Body: [user began typing and stopped 47 times]"</b><br><br>Most recent draft: "I'm fine. I'm in a different time. Gerald is technically a predator but he respects me."<br><br>${pname()} stares at the screen.`);addClue('"Gerald is technically a predator but he respects me." — Alex\'s email draft, 2004.',true);P.flags.knows_gerald=true;}
+      else{narr(`A neat desk. Pens sorted by color. A sticky note: <b>"If future me reads this: did you ever find Gerald another friend? He seemed lonely toward the end."</b>`);addClue('Alex worried about Gerald being lonely.',true);}
+      choices([]);
+    },
+    examine_alexbooks:function(){narr(`A bookcase with temporal mechanics, dinosaur paleontology, and a surprising number of travel guides to the late Cretaceous (three different publishers).<br><br>A framed quote: <b>"The only way out is through. The only way through is sideways. — A.C."</b>`);addClue('Alex had three travel guides to the Cretaceous period. This was planned.',true);choices([]);},
+    examine_globeshelf:function(){narr(`A small shelf with five labeled stands. Four are empty. One holds a note: <b>"Not here. You have it."</b><br><br>Labels: <i>Red. Blue. Brown. Silver. Purple.</i>`);addClue('Five snow globes — one per timeline. Red (1993), Blue (2004), Brown (Prehistoric), Silver (2099), Purple (???).',true);choices([]);},
+    examine_closet:function(){
+      if(P.timeline==='fold'){narr(`In The Fold, this room's door says <b>"No One's Room."</b> The closet is completely empty — not even dust.`);addClue('In The Fold, Alex\'s room is "No One\'s Room" and is empty.',true);}
+      else{narr(`The closet has clothes, board games, and a box labeled <b>"GLOBE PARTS — DO NOT SHAKE."</b><br><br>The box is empty.`);addClue('"GLOBE PARTS — DO NOT SHAKE" is empty. Someone took them.',true);}
+      choices([]);
+    }
+  }
+};
+
+ROOMS.bedroom_2={
+  title:'The House — Guest Room',timeline:'unknown',bg:drawBedroom2,
+  hotspots:[
+    {id:'bed2',label:'Bed',x:25,y:25,w:50,h:45,action:'examine_guestbed'},
+    {id:'window2',label:'Window',x:3,y:12,w:18,h:38,action:'examine_guestwindow'},
+    {id:'nightstand',label:'Nightstand',x:76,y:38,w:18,h:30,action:'examine_nightstand'},
+  ],
+  nav:[{label:'Hall',room:'upstairs_hall'}],
+  entry:function(){narr(`A guest room. Neat, impersonal. The bed is made. The walls are bare except for one thing.`);},
+  actions:{
+    examine_guestbed:function(){narr(`Hospital corners. Very Alex. Under the pillow: <b>"In case of temporal emergency, stay calm, check the basement, say hi to Gerald."</b>`);addClue('"Say hi to Gerald." — under the guest room pillow.',true);choices([]);},
+    examine_guestwindow:function(){
+      if(P.timeline==='2099'){narr(`The window shows the neighborhood in 2099. Solar panels, floating buildings. A sign: <b>"Historic Preservation Zone. Once Home to A. Chen, Temporal Pioneer (1975-???)"</b><br><br>Three question marks. Interesting choice.`);addClue('"Temporal Pioneer A. Chen (1975-???)" — this block is a historic preservation zone in 2099.',true);setTimeline('2099');}
+      else{narr(`You can see the neighborhood. A few houses. A neighbor with a very suspicious garden.`);}
+      choices([]);
+    },
+    examine_nightstand:function(){narr(`A glass of water. A bookmark from <b>Pete's Diner</b>: <b>"Open since 1953. Will close when we're done."</b>`);addClue('Pete\'s Diner — "Will close when we\'re done." — A suspicious bookmark.',false);choices([]);}
+  }
+};
+
+ROOMS.garage={
+  title:'The House — Garage',timeline:'unknown',bg:drawGarage,
+  hotspots:[
+    {id:'car',label:'Car',x:10,y:35,w:55,h:40,action:'examine_garage_car'},
+    {id:'cabinet',label:'Filing Cabinet',x:68,y:25,w:22,h:50,action:'examine_cabinet'},
+    {id:'workbench_g',label:'Tool Wall',x:3,y:18,w:8,h:65,action:'examine_tools'},
+  ],
+  nav:[{label:'Backyard',room:'backyard'},{label:'Living Room',room:'living_room'}],
+  entry:function(){
+    if(!P.flags.garage_unlocked&&P.skill!=='lockpick'){narr(`The garage door is locked. A serious deadbolt.`);setTimeout(()=>goTo('living_room'),600);return;}
+    if(!P.flags.garage_first){P.flags.garage_first=true;P.flags.garage_unlocked=true;narr(`${P.skill==='lockpick'?`${pname()} has the lock open in twelve seconds, which is honestly showing off.`:`The garage. It smells like motor oil and ambition.`}<br><br>A car under a dusty tarp, a filing cabinet, and an impressively organized tool wall.`);}
+    else{narr(`The garage. The car under its tarp. The overly organized tools.`);}
+  },
+  actions:{
+    examine_garage_car:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`You pull back the tarp. A <b>1991 Honda Civic</b>, impeccable condition. On the dashboard: a Nirvana <i>Nevermind</i> cassette and a parking ticket from <b>June 12, 1993</b>.`);addClue('The car: 1991 Civic. Parking ticket: June 12, 1993.',false);setTimeline('1993');}
+      else if(t==='2004'){narr(`A 2001 Toyota Camry. In the cupholder: a burned CD labeled <b>"A.C. Mixtape Vol. 3"</b> with coordinates scratched on the underside.`);addItem('burned_cd');addClue('Burned CD with coordinates scratched in — from Alex\'s car.',true);}
+      else if(t==='2099'){narr(`The tarp is still here. Under it: nothing. A perfectly car-shaped absence.`);}
+      else{narr(`Under the tarp: a car. Dusty. Slightly uncertain about what decade it's in. Join the club.`);}
+      choices([]);
+    },
+    examine_cabinet:function(){
+      var t=P.timeline;
+      if(t==='2099'&&hasItem('red_keycard')){narr(`The keycard opens the cabinet with a hiss.<br><br>Inside: a silver device, a Chen Foundation note, and an entry log with a single 2041 visit: <b>"Checking anchor integrity. All good. Gerald would be 65 million years old. I hope he's fine. — A.C."</b>`);addClue('Alex visited in 2041. Still thinking about Gerald being 65 million years old.',true);}
+      else if(P.skill==='lockpick'){narr(`${pname()} cracks the cabinet with satisfying ease. Inside: old records, a spare key labeled <b>"HOUSE B"</b>, and a photo of Alex in a jungle — a very Cretaceous jungle.`);addClue('A key labeled "HOUSE B" and a photo of Alex in a Cretaceous jungle.',true);P.flags.house_b_key=true;}
+      else{narr(`The cabinet has a card reader and a keypad. Neither responds to guessing or staring.`);}
+      choices([]);
+    },
+    examine_tools:function(){narr(`A tool wall with everything labeled and in perfect order. Everything, except a blank hook where something has been removed. The blank hook is positioned exactly where you'd hang a snow globe.`);addClue('A blank hook on the tool wall — shaped exactly for a snow globe. Recently removed.',true);choices([]);}
+  }
+};
+
+ROOMS.backyard={
+  title:'The House — Backyard',timeline:'unknown',bg:drawBackyard,
+  hotspots:[
+    {id:'garden',label:'Garden',x:35,y:42,w:32,h:35,action:'examine_garden'},
+    {id:'shed',label:'Shed',x:72,y:18,w:24,h:55,action:'examine_shed'},
+    {id:'fence',label:'Back Fence',x:0,y:10,w:100,h:22,action:'examine_fence'},
+  ],
+  nav:[{label:'Kitchen',room:'kitchen'},{label:'Garage',room:'garage'}],
+  entry:function(){
+    var t=P.timeline;
+    if(t==='2099'){narr(`The backyard in 2099 has been converted to a memorial garden. A plaque: <b>"This garden planted by A. Chen, 2041. In memory of Gerald. A good raptor. A better friend."</b>`);addClue('In 2099: a memorial garden for Gerald. "A good raptor. A better friend." — A.C.',true);}
+    else if(t==='fold'){narr(`The backyard in The Fold grows backwards. Flowers open at night and close at noon. The shed is full of slightly wrong things. A rake with too many tines. A watering can that waters up.`);}
+    else{narr(`A normal backyard. Garden, a shed, a fence.${t==='1993'?' Someone has left a lawn chair facing the sky, like they were waiting to be picked up.':''}`);}
+  },
+  actions:{
+    examine_garden:function(){
+      var t=P.timeline;
+      if(t==='fold'){narr(`The garden grows backwards. Tucked between two un-blooming plants: a <b>Fold Mirror</b>.`);addItem('fold_mirror');addClue('Found the Fold Mirror in The Fold\'s backwards garden.',true);}
+      else if(t==='1993'){narr(`A neat garden. Tomatoes, zucchini, and in one corner — a plant that doesn't belong. Tropical. Pre-historic, maybe. Someone brought a seed back from somewhere very far away.`);addItem('plant_sample');addClue('A prehistoric plant growing in the 1993 garden. Someone brought it back from another time.',true);}
+      else{narr(`A nice garden. A small sign: <b>"If you water this, you water the future."</b>`);}
+      choices([]);
+    },
+    examine_shed:function(){
+      if(P.skill==='lockpick'||P.flags.shed_unlocked){P.flags.shed_unlocked=true;narr(`Inside the shed: gardening tools, fertilizer, and a second snow globe — <b>blue, not clear</b>. The flakes inside spin clockwise for two seconds, then stop.`);addClue('A second snow globe in the shed — blue. Connected to 2004?',true);if(!hasItem('snow_globe'))addItem('snow_globe');}
+      else{narr(`The shed is padlocked. The kind that takes skill.`);}
+      choices([]);
+    },
+    examine_fence:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`On the fence in faded marker: <b>"I was here. Then I was there. Then I was here again. It's a whole thing. — A.C."</b>`);addClue('"I was here. Then I was there." — Fence graffiti by A.C., 1993.',true);}
+      else{narr(`A wooden fence. Someone repainted it recently. Underneath: the faint ghost of <b>"A.C."</b>`);addClue('Under new fence paint: "A.C." — their mark everywhere.',true);}
+      choices([]);
+    }
+  }
+};
+
+ROOMS.neighborhood={
+  title:'The Neighborhood',timeline:'unknown',bg:drawNeighborhood,
+  hotspots:[
+    {id:'house_a',label:'House A',x:3,y:20,w:28,h:55,action:'go_house_a'},
+    {id:'house_b',label:'House B',x:35,y:20,w:28,h:55,action:'go_house_b'},
+    {id:'house_c',label:'House C',x:68,y:20,w:28,h:55,action:'go_house_c'},
+    {id:'town_road',label:'Road to Town →',x:38,y:78,w:24,h:18,action:'go_town'},
+  ],
+  nav:[{label:'← Your House',room:'living_room'},{label:'Town →',room:'town',disabled:()=>P.solvedMysteries.length<1}],
+  entry:function(){
+    if(!P.flags.neighborhood_first){P.flags.neighborhood_first=true;narr(`The neighborhood is quiet. Three houses nearby. One has a porch light on. One has a very suspicious garden. One has a door that seems to be the wrong color for this timeline.<br><br>The road at the end leads toward town.`);}
+    else{narr(`The neighborhood. Houses A, B, and C. The road to town.`);}
+  },
+  actions:{
+    go_house_a:function(){goTo('house_a');},
+    go_house_b:function(){if(!P.flags.house_a_solved){narr(`House B is locked. A note: <b>"Solve House A first. Trust the process. — A"</b>`);choices([]);}else{goTo('house_b');}},
+    go_house_c:function(){if(!P.flags.house_b_solved){narr(`House C's door won't open. You're not ready yet.`);choices([]);}else{goTo('house_c');}},
+    go_town:function(){if(P.solvedMysteries.length<1){narr(`The road to town. Solve at least one neighborhood mystery first.`);choices([]);}else{goTo('town');}}
+  }
+};
+
+ROOMS.house_a={
+  title:'House A — The Neighbor',timeline:'unknown',bg:drawHouseA,
+  hotspots:[
+    {id:'npc_neighbor',label:'Marguerite',x:38,y:22,w:24,h:48,action:'talk_neighbor'},
+    {id:'locked_room',label:'Locked Room',x:73,y:18,w:22,h:55,action:'try_locked_room'},
+    {id:'neighbor_shelf',label:'Shelf',x:4,y:18,w:24,h:55,action:'examine_neighbor_shelf'},
+  ],
+  nav:[{label:'← Neighborhood',room:'neighborhood'}],
+  entry:function(){
+    if(!P.flags.neighbor_met){P.flags.neighbor_met=true;narr(`A neighbor answers the door before you knock. They look at you like they've been expecting this.<br><br><b>"Oh. You found one of the globes."</b><br><br>They step aside. Their name is <b>Marguerite</b>.`);}
+    else{narr(`Marguerite's house. She's in, as always.`);}
+  },
+  actions:{
+    talk_neighbor:function(){
+      if(!P.flags.marguerite_talked){P.flags.marguerite_talked=true;
+        var skillLine=P.skill==='humor'?`${pname()} makes a joke about time travel. Marguerite laughs — actually laughs — and relaxes.`:`${pname()} asks straightforwardly about Alex. Marguerite sizes ${pr('him','her','them')} up.`;
+        narr(`${skillLine}<br><br>"Alex was my neighbor for almost ten years," Marguerite says. "Smart. A little chaotic. Built something in that basement. One day, pop — gone. Left a note: 'Back soon.' That was a while ago."<br><br>She shows ${pname()} to the locked room door. <b>"Alex told me to let whoever had the globe see it."</b>`);
+        addClue('Marguerite: Alex built something in the basement, disappeared, left a note saying "Back soon."',true);
+        choices([{text:'Ask about the locked room',action:()=>{narr(`"I haven't gone in. Alex said it only makes sense from the right timeline. Try 1993."`);addClue('Marguerite: "The locked room only makes sense from 1993."',true);choices([]);}}]);
+      }else{
+        narr(`Marguerite sits with her tea. "Any luck?" she asks.`);
+        choices([{text:'"Getting there."',action:()=>{narr(`She nods. "Gerald?" ${pname()} stares. "Alex talks about Gerald a lot. I've never met Gerald but I've been preparing myself."<br><br>${pname()} nods slowly.`);choices([]);}}]);
+      }
+    },
+    try_locked_room:function(){
+      if(P.timeline==='1993'||P.flags.locked_room_open){
+        if(!P.flags.locked_room_open){P.flags.locked_room_open=true;
+          narr(`In 1993, the locked room just... opens.<br><br>Inside: a map of every timeline pinned to the wall, string connecting locations, a corkboard of photos, and a note:<br><br><b>"You're doing great. The prehistoric anchor is the last one. Gerald will help. He doesn't know he's helping. — A.C."</b>`);
+          addClue('"Gerald will help. He doesn\'t know he\'s helping." — A.C.\'s timeline map room.',true);
+          P.solvedMysteries.push('house_a');P.flags.house_a_solved=true;toast('Mystery Solved: House A 🏠');
+        }else{narr(`The timeline room. You've been here before.`);}
+      }else{narr(`The door is not locked — it's the wrong time. Try 1993.`);}
+      choices([]);
+    },
+    examine_neighbor_shelf:function(){narr(`Marguerite's shelf has normal things plus: a <b>Jurassic Park raptor action figure</b> holding a sign that says <b>"GERALD."</b><br><br>"Alex brought that back," Marguerite says. "First thing. Didn't explain it."<br><br>The raptor figure looks weirdly dignified.`);addClue('The "Gerald" raptor figure: first thing Alex brought back from the prehistoric timeline.',true);choices([]);}
+  }
+};
+
+ROOMS.town={
+  title:'The Town',timeline:'unknown',bg:drawTown,
+  hotspots:[
+    {id:'thrift',label:"Pete's Diner",x:3,y:18,w:30,h:57,action:()=>goTo('diner')},
+    {id:'hardware',label:'Hardware Store',x:35,y:20,w:30,h:55,action:()=>goTo('hardware')},
+    {id:'records',label:'Record Shop',x:67,y:18,w:30,h:57,action:()=>goTo('record_shop')},
+  ],
+  nav:[{label:'← Neighborhood',room:'neighborhood'}],
+  entry:function(){narr(`A small town main street. Three shops: <b>Pete's Diner</b>, a <b>Hardware Store</b>, and a <b>Record Shop</b> that seems to exist in all timelines simultaneously.`);},
+  actions:{}
+};
+
+ROOMS.diner={
+  title:"Pete's Diner",timeline:'unknown',bg:drawDiner,
+  hotspots:[
+    {id:'pete',label:'Pete',x:58,y:18,w:28,h:52,action:'talk_pete'},
+    {id:'bulletin',label:'Bulletin Board',x:3,y:10,w:20,h:50,action:'examine_bulletin'},
+    {id:'jukebox',label:'Jukebox',x:80,y:35,w:18,h:45,action:'examine_jukebox'},
+  ],
+  nav:[{label:'← Town',room:'town'}],
+  entry:function(){narr(`Pete's Diner. Booths, a counter, a jukebox. The kind of place that smells like coffee and has been here forever.<br><br>Behind the counter: a person who is either Pete or Pete-adjacent.`);},
+  actions:{
+    talk_pete:function(){
+      if(!P.flags.pete_talked){P.flags.pete_talked=true;
+        var response=P.skill==='humor'?`${pname()} opens with a bit about time travel. Pete laughs so hard he has to sit down. Then: "Okay, yeah, I like you. Alex sent a few like you through."`:` "You looking for Alex?" Pete says immediately.`;
+        narr(`${response}<br><br>"Alex used to come in every Tuesday. Then one week they didn't. Left a note: <b>'Pete — I have to go somewhere far. Don't let anyone sit in my booth. — A'</b>. I don't let anyone sit in that booth."<br><br>Pete points to a corner booth. A small plaque: <b>"Reserved: A. Chen."</b>`);
+        addClue('"Don\'t let anyone sit in my booth." — Alex left Pete a note.',true);
+        choices([{text:"Sit in Alex's booth",action:()=>{narr(`Under the table: a scratched message. <b>"If you're sitting here, you know about the globe. The last anchor is in the old time. Gerald has it. He doesn't know that either."</b><br><br>Pete, from across the diner: "Found it, huh?"<br><br>${pname()} figures Pete is the best kind of person.`);addClue('"The last anchor is in the old time. Gerald has it." — Under Alex\'s booth at Pete\'s.',true);P.flags.pete_booth_found=true;choices([]);}}]);
+      }else{narr(`Pete tops off the coffee. "You finding your way around okay?"`);choices([]);}
+    },
+    examine_bulletin:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`Flyers: lost dog, yard sale, and a notice for <b>Jurassic Park</b> at the local cinema — <b>June 11-17</b>. Someone circled it: <b>"WE'RE GOING. ALL OF US. — A"</b>`);addClue('Jurassic Park opens June 11-17, 1993. Alex planned a group outing.',false);}
+      else if(t==='2004'){narr(`Flyers: open mic, furniture sale, and a notice that <b>Eternal Sunshine</b> is playing — <b>"One night only."</b> Someone wrote: <b>"Already saw it twice. Still perfect. — A.C."</b>`);addClue('"Already saw Eternal Sunshine twice. Still perfect." — A.C., diner bulletin.',false);}
+      else{narr(`In the center: a news headline — <b>"LOCAL WOMAN REAPPEARS AFTER YEARS, REFUSES TO EXPLAIN DINOSAUR FRIEND."</b><br><br>The photo is blurry.`);addClue('A headline: "Local Woman Reappears, Refuses to Explain Dinosaur Friend."',true);P.flags.alex_reappeared=true;}
+      choices([]);
+    },
+    examine_jukebox:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`The jukebox has: <b>E7 — "Don't Stop Me Now" (A.C.'s Pick)</b>. ${pname()} plays E7. For a moment, everything is better.`);}
+      else if(t==='2004'){narr(`Someone highlighted: <b>"G4 — 'Mr. Brightside' (Dedicated to Gerald, who will never hear this)"</b>.`);addClue('"Mr. Brightside" dedicated to Gerald on the jukebox. Alex thought about Gerald constantly.',true);}
+      else{narr(`The jukebox plays something old. You recognize it but can't place it. Time will do that.`);}
+      choices([]);
+    }
+  }
+};
+  ROOMS.prehistoric={
+  title:'Cretaceous — 65 Million Years Ago',timeline:'prehistoric',bg:drawPrehistoric,
+  hotspots:[
+    {id:'alex_camp',label:"Alex's Camp",x:28,y:28,w:22,h:35,action:'find_alex'},
+    {id:'gerald',label:'Gerald 🦕',x:58,y:22,w:28,h:52,action:'meet_gerald'},
+    {id:'rock_message',label:'Rock Carvings',x:3,y:52,w:22,h:28,action:'read_carvings'},
+    {id:'anchor_point',label:'Glowing Spot',x:8,y:65,w:16,h:22,action:'use_anchor'},
+  ],
+  nav:[],
+  entry:function(){
+    if(!P.flags.prehistoric_first){P.flags.prehistoric_first=true;setTimeline('prehistoric');
+      narr(`The snow globe shakes. Everything goes white. Then:<br><br><i>Heat.</i><br><br>${pname()} is standing in a jungle clearing. Massive ferns. Enormous dragonflies. The sun is wrong — too bright, slightly wrong angle. The air smells incredible, like the Earth before it got tired.<br><br>In the distance, a sound. Something enormous walks. Then, ahead: a camp. A fire. <b>Someone waving.</b><br><br>${pname()} thinks: "Nobody warned me about the smell. Jurassic Park never mentioned the smell."`);
+    }else{narr(`The clearing. Gerald is somewhere nearby. The camp is ahead.`);}
+  },
+  actions:{
+    find_alex:function(){
+      if(!P.flags.met_alex){P.flags.met_alex=true;
+        narr(`The person waves from the camp. Modern clothes, now extremely dirty, eating something on a stick with the calm energy of someone who has completely made peace with their situation.<br><br><b>"Oh thank god,"</b> they say, not very urgently. <b>"Are you the one with the globe?"</b><br><br>${pname()} says yes.<br><br><b>"Took a while."</b> A pause. <b>"I'm Alex. The globe malfunctioned. I've been here about three weeks. It's fine. Gerald is great. Do you want some mystery meat?"</b>`);
+        addClue('Found Alex Chen. Three weeks in the Cretaceous, completely fine, adopted a raptor named Gerald.',true);
+        choices([
+          {text:'"Are you okay??"',action:()=>{narr(`"Totally fine. Built a shelter on day two. Water system on day four. Gerald found me on day one — I think he thought I was a weird small dinosaur, but we've worked it out."<br><br>${pname()} stares. Alex offers more mystery meat.`);choices([]);}},
+          {text:'"We need to go home."',action:()=>{narr(`"Yes, I know," Alex says patiently. "I need Gerald's tooth — he lost one, it's around here — and the anchor point over there. I can't operate the globe and hold the tooth at the same time. Math."<br><br>Alex gestures to a glowing spot of ground nearby.`);addClue('Alex needs Gerald\'s tooth placed at the anchor point.',true);choices([]);}},
+          {text:'"What is Gerald exactly?"',action:()=>{narr(`Alex turns. Behind the camp, a raptor is sitting on its haunches, watching ${pname()} with what can only be described as <b>polite interest</b>.<br><br>"Gerald," Alex says. Gerald tilts his head. He has a small bandana around one leg.<br><br>${pname()} immediately loves Gerald.`);choices([]);}}
+        ]);
+      }else{narr(`Alex is at the camp. <b>"Any progress on the tooth?"</b>`);choices([]);}
+    },
+    meet_gerald:function(){
+      if(!P.flags.gerald_met){P.flags.gerald_met=true;
+        var skillLine=P.skill==='humor'?`${pname()} makes a small greeting gesture — a little wave. Gerald tilts his head the other way. Then tilts it back. It's a conversation.`:P.skill==='science'?`${pname()} recognizes this as a <i>Velociraptor antirrhopus</i> — slightly larger than the movies suggested, feathered along the arms. And apparently domesticated. Sort of.`:`${pname()} stands very still and tries to look friendly.`;
+        narr(`Gerald is a Velociraptor. He has a bandana on his leg, a dignified posture, and one recently lost tooth.<br><br>${skillLine}<br><br>Gerald walks over slowly and drops something at ${pname()}'s feet: <b>a tooth.</b><br><br>Alex, from camp: "He's been carrying that around for two days. I think he was waiting for you."<br><br>${pname()} picks up Gerald's tooth. Gerald makes a sound that is probably approval.`);
+        addItem('gerald_tooth');addClue('Gerald gave you his tooth. He was waiting for someone.',true);
+        choices([{text:'Give Gerald a little pat',action:()=>{
+          if(P.skill==='humor'){narr(`Gerald leans into the pat. He is, honestly, perfect. Alex watches with a small smile. "He likes you. He only liked three people and one of them was a Triceratops who I don't think was very self-aware about the friendship."`);}
+          else{narr(`Gerald allows the pat. He makes a sound like a very deep purr. Alex: "That sound means he's happy, by the way."`);}
+          choices([]);
+        }}]);
+      }else{
+        narr(`Gerald is there. He looks at ${pname()} with the steady gaze of someone who has accepted the weirdness of this situation.`);
+        if(P.skill==='humor')choices([{text:'Make a dumb raptor joke',action:()=>{narr(`${pname()} tries a raptor knock-knock joke. Gerald stares. Then tilts his head. Alex: "I think that's his laugh."`);choices([]);}}]);
+        else choices([]);
+      }
+    },
+    read_carvings:function(){narr(`On a flat rock near the tree line: carvings made with something metal, not a natural tool.<br><br><b>"STRANDED BUT FINE. GERALD IS A GOOD BOY. SEND SOMEONE WITH THE GLOBE. — A.C."</b><br><br>Below that: <b>"SERIOUSLY THOUGH I'M OKAY BUT IT'S BEEN A WHILE."</b><br><br>Below <i>that</i>: <b>"GERALD SAYS HI."</b>`);addClue('Rock carvings: "Stranded but fine. Gerald is a good boy." — A.C.',true);choices([]);},
+    use_anchor:function(){
+      if(!hasItem('gerald_tooth')){narr(`The glowing spot — same blue pulse as the basement anchor. Something is supposed to go here.<br><br>${pname()} looks at the gap in Gerald's jaw and connects the dots.`);choices([]);}
+      else if(!P.flags.alex_informed){
+        narr(`${pname()} holds up the tooth. The glow intensifies.<br><br>"That's it!" Alex says, jogging over. "Put it in the center."<br><br>Alex looks at Gerald. Gerald sits down, like he knows what's about to happen.`);
+        P.flags.alex_informed=true;
+        choices([{text:'Place the tooth',action:()=>{
+          narr(`Gerald's tooth goes into the anchor. The glow explodes outward — blue, warm, filling the clearing.<br><br>Gerald makes a long sound. Alex puts a hand on his side. "We'll come back," Alex says. Gerald tilts his head, exactly the same as always.<br><br>"You ready?" Alex asks ${pname()}. "I've been wanting a shower for three weeks."<br><br>${pname()} shakes the snow globe.<br><br>The light swallows everything.`);
+          P.flags.game_complete=true;P.solvedMysteries.push('prehistoric');
+          setTimeout(()=>showEnding(),2000);choices([]);
+        }}]);
+      }
+    }
+  }
+};
+
+ROOMS.hardware={
+  title:'Hardware Store',timeline:'unknown',bg:drawHardware,
+  hotspots:[
+    {id:'clerk',label:'Clerk',x:63,y:18,w:22,h:50,action:'talk_clerk'},
+    {id:'parts_bin',label:'Parts Bin',x:3,y:28,w:28,h:45,action:'examine_parts'},
+    {id:'notice',label:'Notice Board',x:78,y:12,w:20,h:32,action:'examine_hw_notice'},
+  ],
+  nav:[{label:'← Town',room:'town'}],
+  entry:function(){narr(`A hardware store. Useful things. Shelves of bolts, tools, wire. The clerk looks up from a crossword and nods.`);},
+  actions:{
+    talk_clerk:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`"You that friend of Alex's?" the clerk asks immediately. "Alex came in three days ago, bought every piece of copper wire we had, paid with a twenty that looked too new. Said: 'If a confused-looking person comes in, tell them — the anchor is set.'"<br><br>The clerk shrugs. ${pname()} knows exactly what that means.`);addClue('"The anchor is set." — Alex\'s message to the hardware clerk, 1993.',true);}
+      else if(P.skill==='fixer'){narr(`The clerk and ${pname()} bond immediately over wire gauges. "You're a fixer," the clerk says approvingly. They hand ${pname()} a spare coil of copper wire. "Alex always said a fixer would come eventually."<br><br>${pname()} decides not to question the prophecy.`);addClue('The hardware clerk was told by Alex that "a fixer would come eventually."',true);}
+      else{narr(`"Anything I can help you with?" The clerk is helpful, normal, no secret Alex connections today.`);}
+      choices([]);
+    },
+    examine_parts:function(){
+      if(P.timeline==='2099'){narr(`Parts bin: things ${pname()} doesn't recognize. One label: <b>"Chen Foundation donation, 2041."</b> Alex donated hardware store parts in 2041. That tracks.`);addClue('Chen Foundation donated hardware parts here in 2041.',true);}
+      else{narr(`Standard hardware stuff. In the bottom of the bin: a small card with the Chen Foundation logo and a note: <b>"If lost, return to the basement anchor."</b>`);addClue('A Chen Foundation card: "If lost, return to the basement anchor."',true);}
+      choices([]);
+    },
+    examine_hw_notice:function(){narr(`A notice for a town hall meeting, a lost cat named Temporal, and a flyer for a <b>time capsule ceremony</b> at the local park.<br><br>"Bury something today. The future will thank you."<br><br>Very on the nose.`);choices([]);}
+  }
+};
+
+ROOMS.record_shop={
+  title:'The Record Shop',timeline:'unknown',bg:drawRecordShop,
+  hotspots:[
+    {id:'bins',label:'Record Bins',x:3,y:25,w:57,h:52,action:'browse_records'},
+    {id:'back_wall',label:'Back Wall',x:63,y:10,w:35,h:65,action:'examine_back_wall'},
+    {id:'record_clerk',label:'Clerk',x:53,y:18,w:10,h:50,action:'talk_record_clerk'},
+  ],
+  nav:[{label:'← Town',room:'town'}],
+  entry:function(){narr(`The Record Shop exists across all timelines. The clerk seems unsurprised by this. The bins contain music from every era, somehow sorted correctly.`);},
+  actions:{
+    browse_records:function(){
+      var t=P.timeline;
+      if(t==='1993'){narr(`A copy of Nirvana's <i>In Utero</i> with a Post-it: <b>"Already own this. Go find Gerald. — A"</b>.`);addClue('Another Alex note: "Go find Gerald." Even on a record store Post-it.',true);}
+      else if(t==='2004'){narr(`A Garden State soundtrack with a note inside the sleeve: <b>"If you're listening to this, you're probably avoiding going to the prehistoric timeline. Just go. Gerald is friendly. — A.C."</b>`);addClue('"Just go. Gerald is friendly." — Alex left instructions in the record store.',true);}
+      else if(t==='fold'){narr(`The bins in The Fold contain records that never existed. Artists like "Retrowave Sadness." One album cover shows a snow globe. Title: <b>"Everything Happens Twice, Once Wrong."</b>`);addClue('The Fold\'s record store: "Everything Happens Twice, Once Wrong."',false);}
+      else{narr(`Records, CDs, tapes. Someone alphabetized the A-section twice.`);}
+      choices([]);
+    },
+    examine_back_wall:function(){narr(`Concert posters spanning decades. Except one:<br><br>A handmade poster: <b>"ALEX CHEN — ONE NIGHT ONLY — 'THE TOUR OF TIME' — VENUE: EVERYWHERE."</b><br><br>Tour dates: <i>1993, 2004, 65,000,000 BC, 2099, and "The Place Between."</i><br><br>Nobody else seems to notice it.`);addClue('Handmade concert poster documents Alex\'s timelines: 1993, 2004, 65M BC, 2099, "The Place Between."',true);choices([]);},
+    talk_record_clerk:function(){narr(`The clerk looks up. ${P.skill==='humor'?`${pname()} makes a comment about the unusual concert poster. "That one came in already framed. We didn't ask questions. Alex pays for wall space in advance, apparently."`:` "You're looking for Alex," the clerk says. Not a question. "They come through every timeline. Always buy something. Always leave something. Check the back of whatever they most recently left."`}`);addClue('The record clerk: Alex visits in every timeline, always buys and leaves something.',true);choices([]);}
+  }
+};
+
+ROOMS.house_b={
+  title:'House B',timeline:'unknown',bg:drawHouseB,
+  hotspots:[
+    {id:'garden_b',label:'Strange Garden',x:3,y:32,w:32,h:50,action:'examine_b_garden'},
+    {id:'door_b',label:'Door',x:42,y:25,w:16,h:52,action:'examine_b_door'},
+    {id:'clue_b',label:'Window Note',x:68,y:18,w:28,h:35,action:'examine_b_window'},
+  ],
+  nav:[{label:'← Neighborhood',room:'neighborhood'}],
+  entry:function(){narr(`House B. The garden grows backwards — flowers closing in the afternoon sun. The door is a different color than it should be. Something hums faintly from inside.`);},
+  actions:{
+    examine_b_garden:function(){
+      if(!P.flags.b_garden_checked){P.flags.b_garden_checked=true;
+        narr(`Flowers close at noon. Vines grow toward the basement. Buried at the base of a rosebush: a <b>purple stone</b>.<br><br>${P.skill==='science'?`${pname()} immediately recognizes this as an anomalous temporal marker — the ground here experiences <i>folded time</i>. This is an entry point to The Fold.`:`The stone feels warm. Wrong-warm. Like it's warm from a different sun.`}`);
+        addClue('The backwards garden at House B contains a purple stone — a Fold entry point.',true);
+        choices([{text:'Take the purple stone',action:()=>{narr(`You take the stone. The snow globe shudders. New destination unlocked.`);P.flags.fold_unlocked=true;P.solvedMysteries.push('house_b');P.flags.house_b_solved=true;toast('Mystery Solved: House B 🏠 — The Fold is now accessible');choices([]);}}]);
+      }else{narr(`The backwards garden. Still backwards. Still very sure of itself.`);choices([]);}
+    },
+    examine_b_door:function(){narr(`The door is the wrong color. ${P.skill==='science'?`${pname()} understands: this door exists in multiple timelines simultaneously. The house is a fold point.`:`The door hums. When ${pname()} touches it, the air shimmers briefly.`}`);addClue('House B\'s door exists in multiple timelines simultaneously — a fold point.',true);choices([]);},
+    examine_b_window:function(){narr(`Taped to the inside of the window, written backwards so it's readable from outside:<br><br><b>"The Fold shows what's missing. In The Fold, Alex doesn't exist. Go there last. — A.C."</b>`);addClue('"In The Fold, Alex doesn\'t exist." — Alex\'s own note, readable from outside.',true);choices([]);}
+  }
+};
+
+ROOMS.fold={
+  title:'The Fold — Alternate Universe',timeline:'fold',bg:drawFold,
+  hotspots:[
+    {id:'no_ones_room',label:"No One's Room",x:3,y:18,w:26,h:58,action:'examine_no_ones_room'},
+    {id:'fold_window',label:'Window',x:36,y:12,w:25,h:38,action:'examine_fold_window'},
+    {id:'fold_mirror_spot',label:'Mirror Spot',x:63,y:16,w:32,h:52,action:'examine_fold_mirror_spot'},
+  ],
+  nav:[{label:'🔮 Shake Globe',action:()=>useGlobe()}],
+  entry:function(){
+    if(!P.flags.fold_first){P.flags.fold_first=true;setTimeline('fold');
+      narr(`The snow globe vibrates purple. The world goes sideways.<br><br>${pname()} is in the house. Except not quite. The furniture is slightly wrong. The light is green-ish. The calendar is in a different language ${pname()} can almost read.<br><br>Everything is almost right, which is somehow more unsettling than everything being wrong.`);
+    }else{narr(`The Fold. Still slightly off. Still that unsettling almost-rightness.`);}
+  },
+  actions:{
+    examine_no_ones_room:function(){narr(`Where Alex's room should be: a door that says <b>"No One's Room."</b><br><br>Inside: perfectly empty. Not dust-covered-empty but <i>never-existed-empty</i>. The only thing in the room: a small photograph, face-down on the floor.<br><br>You turn it over. It's the same photo as the basement — Alex holding the snow globe. Except in this version, Alex isn't in it. Just the snow globe, floating, holding itself.`);addClue('In The Fold, Alex\'s room is "No One\'s Room" and is empty. The photo exists without Alex.',true);choices([]);},
+    examine_fold_window:function(){narr(`The window shows a green sky. The neighborhood is the same layout but houses are slightly different colors. No cars. No people.<br><br>The diner sign reads: <b>"PETE'S WASN'T HERE"</b>.<br><br>${pname()} decides The Fold is mostly sad.`);addClue('"Pete\'s Wasn\'t Here" — In The Fold, Pete\'s Diner doesn\'t exist.',false);choices([]);},
+    examine_fold_mirror_spot:function(){
+      if(!hasItem('fold_mirror')){narr(`An empty wall. A nail where a mirror was. The nail is the wrong shape — slightly too many sides.`);choices([]);}
+      else{narr(`${pname()} holds up the Fold Mirror. It shows the room as it <i>should be</i> — Alex's room, books, notes, the globe shelf.<br><br>In the reflection, ${pname()} can see something that isn't visible in the room: a door. Not the door they came through — a different door. An exit.<br><br>The mirror shows them how to leave The Fold.`);
+        P.solvedMysteries.push('fold');P.flags.house_c_solved=true;toast('Mystery Solved: The Fold 🪞');
+        choices([{text:'Step through the mirror door',action:()=>{narr(`The mirror shows the door. The door is actually there — it just requires the mirror to see it. ${pname()} steps through.<br><br>The house again. The real house. Everything the right color.`);P.flags.fold_escaped=true;goTo('living_room');}}]);
+      }
+    }
+  }
+};
+
+function setTimeline(tl){
+  P.timeline=tl;
+  var badge=document.getElementById('timeline-badge');
+  badge.className='timeline-badge';
+  if(tl==='1993'){badge.classList.add('tl-1993');badge.textContent='1993';}
+  else if(tl==='2004'){badge.classList.add('tl-2004');badge.textContent='2004';}
+  else if(tl==='prehistoric'){badge.classList.add('tl-dino');badge.textContent='65M BC';}
+  else if(tl==='2099'){badge.classList.add('tl-2099');badge.textContent='2099';}
+  else if(tl==='fold'){badge.classList.add('tl-fold');badge.textContent='The Fold';}
+  else{badge.classList.add('tl-unknown');badge.textContent='???';}
+}
+
+function useGlobe(){
+  if(!hasItem('snow_globe')){narr(`${pname()} doesn't have the snow globe yet.`);choices([]);return;}
+  var destinations=[
+    {label:'🔴 Shake red (1993)',action:()=>travelTo('1993','living_room'),always:true},
+    {label:'🔵 Shake blue (2004)',action:()=>travelTo('2004','living_room'),always:true},
+    {label:'🟤 Shake brown (Prehistoric)',action:()=>travelTo('prehistoric','prehistoric'),always:P.flags.knows_gerald||P.alexClueCount>=4},
+    {label:'⚪ Shake silver (2099)',action:()=>travelTo('2099','living_room'),always:P.alexClueCount>=3},
+    {label:'🟣 Shake purple (The Fold)',action:()=>travelTo('fold','fold'),always:!!P.flags.fold_unlocked},
+    {label:'Cancel',action:()=>choices([]),always:true},
+  ];
+  narr(`${pname()} holds the snow globe. It's warm. The snow shifts, showing different colors depending on how ${pr('he','she','they')} tilt${pr('s','s','')} it.<br><br>Where to?`);
+  choices(destinations.filter(d=>d.always));
+}
+
+function travelTo(timeline,room){
+  var flash=document.getElementById('globe-flash');
+  flash.classList.add('active');
+  setTimeout(()=>{flash.classList.remove('active');setTimeline(timeline);P.timeline=timeline;goTo(room);},500);
+}
+
+function goTo(roomId){
+  P.location=roomId;
+  var room=ROOMS[roomId];
+  if(!room){narr(`[Room "${roomId}" not found]`);return;}
+  document.getElementById('location-display').textContent=room.title;
+  renderScene(room);renderHotspots(room);renderNav(room);
+  room.entry();
+}
+
+function runAction(roomId,actionId){
+  var room=ROOMS[roomId];
+  if(!room||!room.actions)return;
+  var action=room.actions[actionId];
+  if(typeof action==='function')action();
+}
+
+function narr(html){document.getElementById('narr-text').innerHTML=html;choices([]);}
+function choices(opts){
+  var row=document.getElementById('choice-row');
+  row.innerHTML='';
+  if(hasItem('snow_globe')&&opts.length>0){
+    var gb=document.createElement('button');
+    gb.className='choice-btn';gb.style.borderColor='#8a5aaa';gb.style.color='#aa7acc';
+    gb.textContent='🔮 Use Globe';gb.onclick=useGlobe;row.appendChild(gb);
+  }
+  opts.forEach(function(opt){
+    var btn=document.createElement('button');
+    btn.className='choice-btn';btn.textContent=opt.label||opt.text;btn.onclick=opt.action;
+    row.appendChild(btn);
+  });
+}
+
+function renderNav(room){
+  var bar=document.getElementById('nav-bar');bar.innerHTML='';
+  var nav=room.nav||[];
+  nav.forEach(function(n){
+    var btn=document.createElement('button');btn.className='nav-btn';btn.textContent=n.label;
+    if(n.room)btn.onclick=()=>goTo(n.room);
+    else if(n.action)btn.onclick=n.action;
+    if(n.disabled&&n.disabled())btn.disabled=true;
+    bar.appendChild(btn);
+  });
+  if(hasItem('snow_globe')){
+    var gb=document.createElement('button');gb.className='nav-btn';
+    gb.style.borderColor='#6a3a8a55';gb.style.color='#8a5aaa';
+    gb.textContent='🔮 Globe';gb.onclick=useGlobe;bar.appendChild(gb);
+  }
+}
+
+function renderHotspots(room){
+  var container=document.getElementById('hotspot-container');container.innerHTML='';
+  if(!room.hotspots)return;
+  room.hotspots.forEach(function(hs){
+    var div=document.createElement('div');div.className='hotspot';
+    div.style.left=hs.x+'%';div.style.top=hs.y+'%';div.style.width=hs.w+'%';div.style.height=hs.h+'%';
+    var lbl=document.createElement('span');lbl.className='hotspot-label';lbl.textContent=hs.label;
+    div.appendChild(lbl);
+    div.onclick=function(){if(typeof hs.action==='function')hs.action();else runAction(P.location,hs.action);};
+    container.appendChild(div);
+  });
+}
+
+function renderScene(room){
+  var svg=document.getElementById('scene-svg');
+  svg.innerHTML=room.bg?room.bg(400,260,P.timeline):defaultBg(400,260);
+}
+
+function getTLColors(tl){
+  if(tl==='1993')return{wall:'#e8d8b0',floor:'#c8a870',sky:'#87ceeb',accent:'#c44422'};
+  if(tl==='2004')return{wall:'#d8e8d0',floor:'#a8b890',sky:'#6aa0c8',accent:'#4a6fa5'};
+  if(tl==='prehistoric')return{wall:'#a8c870',floor:'#8a6a2a',sky:'#88cc44',accent:'#5a8a1a'};
+  if(tl==='2099')return{wall:'#c0d8e8',floor:'#8090b0',sky:'#1a3a5a',accent:'#2a8acf'};
+  if(tl==='fold')return{wall:'#d0c8e8',floor:'#9080a0',sky:'#4a6a2a',accent:'#7a4a9a'};
+  return{wall:'#e8e0d0',floor:'#c0a880',sky:'#b8b0a0',accent:'#c8a84b'};
+}
+ROOMS.backyard.actions = {
+    examine_garden: function() {
+      var t = P.timeline;
+      if(t==='fold') {
+        narr(`The garden grows backwards. You find a <b>Fold Mirror</b> tucked between two plants that are currently un-blooming.`);
+        addItem('fold_mirror');
+        addClue('Found the Fold Mirror in The Fold\'s garden, where plants grow in reverse.', true);
+      } else if(t==='1993') {
+        narr(`A neat garden. Tomatoes, zucchini, and in one corner — a plant that doesn't belong. Tropical. Pre-historic, maybe. Someone brought a seed back from somewhere very far away.`);
+        addItem('plant_sample');
+        addClue('A prehistoric plant in the 1993 garden. Someone brought it back from a different time.', true);
+      } else {
+        narr(`A nice garden. A small sign reads: <b>"If you water this, you water the future."</b><br>Very on-brand for this house.`);
+      }
+      choices([]);
+    },
+    examine_shed: function() {
+      if(P.skill==='lockpick' || P.flags.shed_unlocked) {
+        P.flags.shed_unlocked = true;
+        narr(`Inside the shed: gardening tools, a bag of fertilizer, and a second snow globe — <b>blue, not clear</b>. When ${pname()} picks it up, the flakes inside spin clockwise for two seconds, then stop.`);
+        addClue('A second snow globe in the shed — blue, different from the first. Connected to 2004?', true);
+        if(!hasItem('snow_globe')) addItem('snow_globe');
+        choices([]);
+      } else {
+        narr(`The shed is padlocked. A good padlock — not a diary padlock. The kind that takes skill.`);
+        choices([]);
+      }
+    },
+    examine_fence: function() {
+      var t = P.timeline;
+      if(t==='1993') {
+        narr(`On the fence, someone has written in faded marker: <b>"I was here. Then I was there. Then I was here again. It's a whole thing. — A.C."</b>`);
+        addClue('"I was here. Then I was there." — Fence graffiti by A.C., 1993.', true);
+      } else {
+        narr(`A wooden fence. Someone has repainted it recently. The faint ghost of old writing is visible underneath: you can just make out the letters <b>"A.C."</b>`);
+        addClue('Under the new fence paint: "A.C." — their mark everywhere.', true);
+      }
+      choices([]);
+    }
+};
+
+ROOMS.neighborhood = {
+  title: 'The Neighborhood', timeline: 'unknown', bg: drawNeighborhood,
+  hotspots: [
+    { id:'house_a', label:'House A', x:5, y:25, w:25, h:50, action:'go_house_a' },
+    { id:'house_b', label:'House B', x:38, y:25, w:24, h:50, action:'go_house_b' },
+    { id:'house_c', label:'House C', x:72, y:25, w:25, h:50, action:'go_house_c' },
+    { id:'town_road', label:'Road to Town →', x:40, y:78, w:20, h:18, action:'go_town' },
+  ],
+  nav: [
+    { label:'← Your House', room:'living_room' },
+    { label:'Town →', room:'town', disabled: ()=>P.solvedMysteries.length < 2 },
+  ],
+  entry: function() {
+    if(!P.flags.neighborhood_first) {
+      P.flags.neighborhood_first = true;
+      narr(`The neighborhood is quiet. Three houses nearby, each slightly different. One has a porch light on. One has a very suspicious garden. One has a door that seems to be the wrong color for the neighborhood.<br><br>The road at the end leads toward town.`);
+    } else {
+      narr(`The neighborhood. Houses A, B, and C. The road to town.`);
+    }
+  },
+  actions: {
+    go_house_a: function() { goTo('house_a'); },
+    go_house_b: function() {
+      if(!P.flags.house_a_solved) { narr(`House B is locked. A note: <b>"Solve House A first. Trust the process. — A"</b>`); choices([]); }
+      else { goTo('house_b'); }
+    },
+    go_house_c: function() {
+      if(!P.flags.house_b_solved) { narr(`House C's door won't open. You're not ready yet.`); choices([]); }
+      else { goTo('house_c'); }
+    },
+    go_town: function() {
+      if(P.solvedMysteries.length < 1) { narr(`Solve at least one neighborhood mystery first.`); choices([]); }
+      else { goTo('town'); }
+    }
+  }
+};
+
+ROOMS.house_a = {
+  title: 'House A — The Neighbor', timeline: 'unknown', bg: drawHouseA,
+  hotspots: [
+    { id:'npc_neighbor', label:'Neighbor', x:40, y:25, w:20, h:45, action:'talk_neighbor' },
+    { id:'locked_room', label:'Locked Room', x:75, y:20, w:20, h:50, action:'try_locked_room' },
+    { id:'neighbor_shelf', label:'Shelf', x:5, y:25, w:20, h:50, action:'examine_neighbor_shelf' },
+  ],
+  nav: [{ label:'← Neighborhood', room:'neighborhood' }],
+  entry: function() {
+    if(!P.flags.neighbor_met) {
+      P.flags.neighbor_met = true;
+      narr(`A neighbor answers the door before you knock. They look at you like they've been expecting this.<br><br><b>"Oh. You found one of the globes."</b><br><br>They step aside. Their name, they say, is <b>Marguerite</b>.`);
+    } else { narr(`Marguerite's house. She's in, as always.`); }
+  },
+  actions: {
+    talk_neighbor: function() {
+      if(!P.flags.marguerite_talked) {
+        P.flags.marguerite_talked = true;
+        var skillLine = P.skill==='humor' ? `${pname()} makes a joke about time travel. Marguerite laughs — actually laughs — and relaxes.` : `${pname()} asks straightforwardly about Alex. Marguerite sizes ${pr('him','her','them')} up.`;
+        narr(`${skillLine}<br><br>"Alex was my neighbor for almost ten years," Marguerite says. "Smart. A little chaotic. Built something in that basement. One day, pop — gone. Left a note: 'Back soon.' That was a while ago."<br><br>She shows ${pname()} to the locked room door. <b>"The key is probably somewhere in your house. Alex told me to let whoever had the globe see it."</b>`);
+        addClue('Marguerite: Alex built something in the basement, disappeared, left a note "Back soon."', true);
+        choices([{ text:'Ask about the locked room', action:()=>{
+          narr(`"I haven't gone in. Alex said the room only makes sense from the right timeline. Try 1993."`);
+          addClue('Marguerite: "The locked room only makes sense from 1993."', true);
+          choices([]);
+        }}]);
+      } else {
+        narr(`Marguerite sits with her tea. "Any luck?" she asks.`);
+        choices([{ text:'"Getting there."', action:()=>{ narr(`She nods. "Gerald?" ${pname()} stares. "Alex talks about Gerald a lot. I've never met Gerald but I've been preparing myself."<br><br>${pname()} nods slowly.`); choices([]); }}]);
+      }
+    },
+    try_locked_room: function() {
+      if(P.timeline==='1993' || P.flags.locked_room_open) {
+        if(!P.flags.locked_room_open) {
+          P.flags.locked_room_open = true;
+          narr(`In 1993, the locked room just... opens.<br><br>Inside: a map of every timeline pinned to the wall, string connecting locations, a corkboard of photos, and in the center: a note.<br><br><b>"You're doing great. The prehistoric anchor is the last one. Gerald will help. He doesn't know he's helping. — A.C."</b>`);
+          addClue('"Gerald will help. He doesn\'t know he\'s helping." — A.C.\'s timeline map room.', true);
+          P.solvedMysteries.push('house_a'); P.flags.house_a_solved = true;
+          toast('Mystery Solved: House A 🏠');
+        } else { narr(`The timeline room. You've been here before.`); }
+      } else { narr(`The door is locked. Or rather, it's the wrong time. Try visiting in 1993.`); }
+      choices([]);
+    },
+    examine_neighbor_shelf: function() {
+      narr(`Marguerite's shelf has normal things plus: a <b>Jurassic Park action figure</b> (the raptor) holding a sign that says <b>"GERALD."</b><br><br>"Alex brought that back," Marguerite says. "First thing. Didn't explain it."<br><br>The raptor figure looks weirdly dignified.`);
+      addClue('The "Gerald" raptor figure: Alex brought it back as the very first thing from the prehistoric timeline.', true);
+      choices([]);
+    }
+  }
+};
+
+ROOMS.town = {
+  title: 'The Town', timeline: 'unknown', bg: drawTown,
+  hotspots: [
+    { id:'thrift', label:"Pete's Diner", x:5, y:20, w:28, h:55, action:()=>goTo('diner') },
+    { id:'hardware', label:'Hardware Store', x:37, y:25, w:26, h:50, action:()=>goTo('hardware') },
+    { id:'records', label:'Record Shop', x:68, y:20, w:28, h:55, action:()=>goTo('record_shop') },
+  ],
+  nav: [{ label:'← Neighborhood', room:'neighborhood' }],
+  entry: function() { narr(`A small town main street. Three shops: <b>Pete's Diner</b>, a <b>Hardware Store</b>, and a <b>Record Shop</b> that seems to exist in all timelines simultaneously.`); },
+  actions: {}
+};
+
+ROOMS.diner = {
+  title: "Pete's Diner", timeline: 'unknown', bg: drawDiner,
+  hotspots: [
+    { id:'pete', label:'Pete', x:60, y:20, w:25, h:50, action:'talk_pete' },
+    { id:'bulletin', label:'Bulletin Board', x:5, y:15, w:18, h:45, action:'examine_bulletin' },
+    { id:'jukebox', label:'Jukebox', x:80, y:40, w:15, h:40, action:'examine_jukebox' },
+  ],
+  nav: [{ label:'← Town', room:'town' }],
+  entry: function() { narr(`Pete's Diner. Booths, a counter, a jukebox. The kind of place that smells like coffee and has been here forever.<br><br>Behind the counter: a person who is either Pete or Pete-adjacent.`); },
+  actions: {
+    talk_pete: function() {
+      if(!P.flags.pete_talked) {
+        P.flags.pete_talked = true;
+        var response = P.skill==='humor'
+          ? `${pname()} opens with a bit about time travel. Pete laughs so hard he has to sit down. Then: "Okay, yeah, I like you. Alex sent a few like you through."`
+          : `"You looking for Alex?" Pete says immediately.`;
+        narr(`${response}<br><br>"Alex used to come in every Tuesday. Then one week they didn't. Left a note under the coffee mug: <b>'Pete — I have to go somewhere far. Don't let anyone sit in my booth. — A'</b>."<br><br>Pete points to a corner booth. A small plaque: <b>"Reserved: A. Chen."</b>`);
+        addClue('"Don\'t let anyone sit in my booth." — Alex left Pete a note before disappearing.', true);
+        choices([{ text:"Sit in Alex's booth", action:()=>{
+          narr(`Under the table: a scratched message. <b>"If you're sitting here, you know about the globe. The last anchor is in the old time. Gerald has it. He doesn't know that either."</b><br><br>Pete, watching: "Found it, huh? Figured that was there."<br><br>${pname()} figures Pete is the best kind of person.`);
+          addClue('"The last anchor is in the old time. Gerald has it." — Under Alex\'s booth at Pete\'s.', true);
+          P.flags.pete_booth_found = true; choices([]);
+        }}]);
+      } else { narr(`Pete tops off the coffee. "You finding your way around okay?"`); choices([]); }
+    },
+    examine_bulletin: function() {
+      var t = P.timeline;
+      if(t==='1993') {
+        narr(`Flyers: a lost dog, a yard sale, and a notice for <b>Jurassic Park</b> at the local cinema — <b>June 11-17</b>. Someone circled it: <b>"WE'RE GOING. ALL OF US. — A"</b>`);
+        addClue('Jurassic Park opens June 11-17 locally, 1993. Alex planned a group outing.', false);
+      } else if(t==='2004') {
+        narr(`A notice that <b>Eternal Sunshine of the Spotless Mind</b> is playing at the Strand — <b>"One night only."</b> Someone wrote: <b>"Already saw it twice. Still confusing. Still perfect. — A.C."</b>`);
+        addClue('"Already saw Eternal Sunshine twice. Still perfect." — A.C. on the diner bulletin.', false);
+      } else {
+        narr(`In the center: a news headline — <b>"LOCAL WOMAN REAPPEARS AFTER YEARS, REFUSES TO EXPLAIN DINOSAUR FRIEND."</b><br><br>The photo is blurry. The headline is real.`);
+        addClue('A news headline: "Local Woman Reappears, Refuses to Explain Dinosaur Friend."', true);
+        P.flags.alex_reappeared = true;
+      }
+      choices([]);
+    },
+    examine_jukebox: function() {
+      var t = P.timeline;
+      if(t==='1993') { narr(`The jukebox: <b>E7 — "Don't Stop Me Now" (A.C.'s Pick)</b>. ${pname()} plays E7. For a moment, everything is better.`); }
+      else if(t==='2004') { narr(`Someone highlighted: <b>"G4 — 'Mr. Brightside' (Dedicated to Gerald, who will never hear this)"</b>.`); addClue('"Mr. Brightside" dedicated to Gerald. Alex thought about Gerald constantly.', true); }
+      else { narr(`The jukebox plays something old. You recognize it but can't place it. Time will do that.`); }
+      choices([]);
+    }
+  }
+};
+  ROOMS.prehistoric = {
+  title: 'Cretaceous — 65 Million Years Ago', timeline: 'prehistoric', bg: drawPrehistoric,
+  hotspots: [
+    { id:'alex_camp', label:"Alex's Camp", x:30, y:30, w:35, h:45, action:'find_alex' },
+    { id:'gerald', label:'Gerald 🦕', x:68, y:25, w:22, h:50, action:'meet_gerald' },
+    { id:'rock_message', label:'Rock Carvings', x:5, y:40, w:20, h:35, action:'read_carvings' },
+    { id:'anchor_point', label:'Glowing Spot', x:10, y:60, w:18, h:25, action:'use_anchor' },
+  ],
+  nav: [],
+  entry: function() {
+    if(!P.flags.prehistoric_first) {
+      P.flags.prehistoric_first = true; setTimeline('prehistoric');
+      narr(`The snow globe shakes. Everything goes white. Then:<br><br><i>Heat.</i><br><br>${pname()} is standing in a jungle clearing. Massive ferns. Enormous dragonflies. The sun is wrong — too bright, slightly wrong angle. The air smells incredible, like the Earth before it got tired.<br><br>In the distance, a sound. Something enormous walks. Then, ahead: a camp. A fire. <b>Someone waving.</b><br><br>${pname()} thinks: "Nobody warned me about the smell. Jurassic Park never mentioned the smell."`);
+    } else { narr(`The clearing. Gerald is somewhere nearby. The camp is ahead.`); }
+  },
+  actions: {
+    find_alex: function() {
+      if(!P.flags.met_alex) {
+        P.flags.met_alex = true;
+        narr(`The person waves from the camp. Modern clothes, now extremely dirty, eating something on a stick with the calm energy of someone who has completely made peace with their situation.<br><br><b>"Oh thank god,"</b> they say, not very urgently. <b>"Are you the one with the globe?"</b><br><br>${pname()} says yes.<br><br><b>"Took a while."</b> A pause. <b>"I'm Alex. The globe malfunctioned. I've been here about three weeks. It's fine. Gerald is great. Do you want some mystery meat?"</b>`);
+        addClue('Found Alex Chen. Three weeks in the Cretaceous, completely fine, adopted a raptor named Gerald.', true);
+        choices([
+          { text:'"Are you okay??"', action:()=>{ narr(`"Totally fine. Built a shelter on day two. Water system on day four. Gerald found me on day one — I think he thought I was a weird small dinosaur, but we've worked it out."<br><br>${pname()} stares. Alex offers more mystery meat.`); choices([]); }},
+          { text:'"We need to go home."', action:()=>{ narr(`"Yes, I know," Alex says patiently. "I need Gerald's tooth — he lost one — and the anchor point over there. I can't operate the globe and hold the tooth at the same time. Math."<br><br>Alex gestures to a glowing spot of ground nearby.`); addClue('Alex needs Gerald\'s tooth placed at the anchor point.', true); choices([]); }},
+          { text:'"What is Gerald exactly?"', action:()=>{ narr(`Alex turns. Behind the camp, a raptor is sitting on its haunches, watching ${pname()} with what can only be described as <b>polite interest</b>.<br><br>"Gerald," Alex says. Gerald tilts his head. He has a small bandana around one leg.<br><br>${pname()} immediately loves Gerald.`); choices([]); }}
+        ]);
+      } else { narr(`Alex is at the camp. <b>"Any progress on the tooth?"</b>`); choices([]); }
+    },
+    meet_gerald: function() {
+      if(!P.flags.gerald_met) {
+        P.flags.gerald_met = true;
+        var skillLine = P.skill==='humor'
+          ? `${pname()} makes a small gesture of greeting — a little wave. Gerald tilts his head the other way. Then tilts it back. It's a conversation.`
+          : P.skill==='science'
+          ? `${pname()} recognizes immediately this is a <i>Velociraptor antirrhopus</i> — slightly larger than the movies suggested, feathered along the arms. Apparently domesticated. Sort of.`
+          : `${pname()} stands very still and tries to look friendly.`;
+        narr(`Gerald is a Velociraptor. He has a bandana on his leg, a dignified posture, and one recently lost tooth.<br><br>${skillLine}<br><br>Gerald walks over slowly and drops something at ${pname()}'s feet: <b>a tooth.</b><br><br>Alex, from camp: "He's been carrying that around for two days. I think he was waiting for you."<br><br>${pname()} picks up Gerald's tooth. Gerald makes a sound that is probably approval.`);
+        addItem('gerald_tooth');
+        addClue('Gerald gave you his tooth. He was apparently waiting for someone to give it to.', true);
+        choices([{ text:'Give Gerald a little pat', action:()=>{
+          if(P.skill==='humor') { narr(`Gerald leans into the pat. He is, honestly, perfect. Alex: "He likes you. He only liked three people and one of them was a Triceratops who I don't think was very self-aware about the friendship."`); }
+          else { narr(`Gerald allows the pat. He makes a sound like a very deep purr. Alex: "That sound means he's happy, by the way."`); }
+          choices([]);
+        }}]);
+      } else {
+        narr(`Gerald is there. He looks at ${pname()} with the steady gaze of someone who has accepted the weirdness of this situation.`);
+        if(P.skill==='humor') choices([{text:'Make a dumb raptor joke', action:()=>{ narr(`${pname()} tries a raptor knock-knock joke. Gerald stares. Then tilts his head. Alex: "I think that's his laugh."`); choices([]); }}]);
+        else choices([]);
+      }
+    },
+    read_carvings: function() {
+      narr(`On a flat rock near the tree line: carvings made with something metal.<br><br><b>"STRANDED BUT FINE. GERALD IS A GOOD BOY. SEND SOMEONE WITH THE GLOBE. — A.C."</b><br><br>Below that: <b>"SERIOUSLY THOUGH I'M OKAY BUT IT'S BEEN A WHILE."</b><br><br>Below <i>that</i>: <b>"GERALD SAYS HI."</b>`);
+      addClue('Rock carvings: "Stranded but fine. Gerald is a good boy." — A.C.', true);
+      choices([]);
+    },
+    use_anchor: function() {
+      if(!hasItem('gerald_tooth')) {
+        narr(`The glowing spot — same blue pulse as the basement anchor. Something is supposed to go here.<br><br>${pname()} looks at the gap in Gerald's jaw and connects the dots.`);
+        choices([]);
+      } else if(!P.flags.alex_informed) {
+        narr(`${pname()} holds up the tooth. The glow intensifies.<br><br>"That's it!" Alex says, jogging over. "Put it in the center."<br><br>Alex looks at Gerald. Gerald sits down, like he knows what's about to happen. He makes a small sound.`);
+        P.flags.alex_informed = true;
+        choices([{ text:'Place the tooth', action:()=>{
+          narr(`Gerald's tooth goes into the anchor. The glow explodes outward — blue, warm, filling the clearing.<br><br>Gerald makes a long sound. Alex puts a hand on his side. "We'll come back," Alex says. Gerald tilts his head, exactly the same as always.<br><br>"You ready?" Alex asks ${pname()}. "I've been wanting a shower for three weeks."<br><br>${pname()} shakes the snow globe.<br><br>The light swallows everything.`);
+          P.flags.game_complete = true; P.solvedMysteries.push('prehistoric');
+          setTimeout(()=>showEnding(), 2000); choices([]);
+        }}]);
+      }
+    }
+  }
+};
+
+ROOMS.hardware = {
+  title: 'Hardware Store', timeline: 'unknown', bg: drawHardware,
+  hotspots: [
+    { id:'clerk', label:'Clerk', x:65, y:20, w:20, h:45, action:'talk_clerk' },
+    { id:'parts_bin', label:'Parts Bin', x:5, y:30, w:25, h:40, action:'examine_parts' },
+    { id:'notice', label:'Notice Board', x:75, y:15, w:20, h:30, action:'examine_hw_notice' },
+  ],
+  nav: [{ label:'← Town', room:'town' }],
+  entry: function() { narr(`A hardware store. Useful things. Shelves of bolts, tools, wire. The clerk looks up from a crossword and nods.`); },
+  actions: {
+    talk_clerk: function() {
+      var t = P.timeline;
+      if(t==='1993') {
+        narr(`"You that friend of Alex's?" the clerk asks immediately. "Alex came in three days ago, bought every piece of copper wire we had, paid with a twenty that looked a little too new. Said: 'If a confused-looking person comes in, tell them — the anchor is set.'"<br><br>${pname()} knows exactly what that means.`);
+        addClue('"The anchor is set." — Alex\'s message left with the hardware store clerk, 1993.', true);
+      } else if(P.skill==='fixer') {
+        narr(`The clerk and ${pname()} bond immediately over wire gauges. "You're a fixer," the clerk says approvingly. They hand ${pname()} a spare coil of copper wire. "Alex always said a fixer would come eventually."<br><br>${pname()} decides not to question the prophecy.`);
+        addClue('The hardware clerk was told by Alex that "a fixer would come eventually."', true);
+      } else { narr(`"Anything I can help you with?" The clerk is helpful, normal, no secret Alex connections today.`); }
+      choices([]);
+    },
+    examine_parts: function() {
+      if(P.timeline==='2099') {
+        narr(`The parts bin in 2099 has things ${pname()} doesn't recognize. One label: <b>"Chen Foundation donation, 2041."</b> Alex donated hardware store parts in 2041. That tracks.`);
+        addClue('Chen Foundation donated hardware parts to this store in 2041.', true);
+      } else {
+        narr(`Standard hardware stuff. In the bottom of the bin: a small card with the Chen Foundation logo: <b>"If lost, return to the basement anchor."</b>`);
+        addClue('A Chen Foundation card: "If lost, return to the basement anchor."', true);
+      }
+      choices([]);
+    },
+    examine_hw_notice: function() {
+      narr(`A notice for a town hall meeting, a lost cat named Temporal, and a flyer for a <b>time capsule ceremony</b>.<br><br>"Bury something today. The future will thank you."<br><br>Very on the nose.`);
+      choices([]);
+    }
+  }
+};
+
+ROOMS.record_shop = {
+  title: 'The Record Shop', timeline: 'unknown', bg: drawRecordShop,
+  hotspots: [
+    { id:'bins', label:'Record Bins', x:5, y:30, w:55, h:45, action:'browse_records' },
+    { id:'back_wall', label:'Back Wall', x:65, y:15, w:30, h:60, action:'examine_back_wall' },
+    { id:'record_clerk', label:'Clerk', x:55, y:20, w:15, h:45, action:'talk_record_clerk' },
+  ],
+  nav: [{ label:'← Town', room:'town' }],
+  entry: function() { narr(`The Record Shop exists across all timelines. The clerk seems unsurprised by this.`); },
+  actions: {
+    browse_records: function() {
+      var t = P.timeline;
+      if(t==='1993') { narr(`A copy of Nirvana's <i>In Utero</i> with a Post-it: <b>"Already own this. Go find Gerald. — A"</b>.`); addClue('Another Alex note: "Go find Gerald." Even on a record store Post-it.', true); }
+      else if(t==='2004') { narr(`A Garden State soundtrack with a note inside: <b>"If you're listening to this, you're probably avoiding the prehistoric timeline. Just go. Gerald is friendly. — A.C."</b>`); addClue('"Just go. Gerald is friendly." — Alex left instructions in the record store.', true); }
+      else if(t==='fold') { narr(`The bins contain records that never existed. One album cover shows a snow globe. Title: <b>"Everything Happens Twice, Once Wrong."</b>`); addClue('The Fold\'s record store: "Everything Happens Twice, Once Wrong."', false); }
+      else { narr(`Records, CDs, tapes. Someone alphabetized the A-section twice.`); }
+      choices([]);
+    },
+    examine_back_wall: function() {
+      narr(`Concert posters spanning decades. Except one handmade poster: <b>"ALEX CHEN — ONE NIGHT ONLY — 'THE TOUR OF TIME' — VENUE: EVERYWHERE."</b><br><br>Tour dates: <i>1993, 2004, 65,000,000 BC, 2099, and "The Place Between."</i><br><br>Nobody else seems to notice it.`);
+      addClue('Handmade concert poster documents Alex\'s timelines: 1993, 2004, 65M BC, 2099, "The Place Between."', true);
+      choices([]);
+    },
+    talk_record_clerk: function() {
+      narr(`The clerk looks up. ${P.skill==='humor' ? `${pname()} makes a comment about the unusual concert poster. "That one came in already framed. We didn't ask questions. Alex pays for wall space in advance, apparently."` : `"You're looking for Alex," the clerk says. Not a question. "They come through every timeline. Always buy something. Always leave something."`}`);
+      addClue('The record shop clerk: Alex visits in every timeline, always buys and leaves something.', true);
+      choices([]);
+    }
+  }
+};
+
+ROOMS.house_b = {
+  title: 'House B', timeline: 'unknown', bg: drawHouseB,
+  hotspots: [
+    { id:'garden_b', label:'Strange Garden', x:5, y:35, w:30, h:40, action:'examine_b_garden' },
+    { id:'door_b', label:'Door', x:45, y:30, w:15, h:45, action:'examine_b_door' },
+    { id:'clue_b', label:'Window Note', x:72, y:25, w:20, h:30, action:'examine_b_window' },
+  ],
+  nav: [{ label:'← Neighborhood', room:'neighborhood' }],
+  entry: function() { narr(`House B. The garden grows backwards — flowers closing in the afternoon sun. The door is a different color than it should be. Something hums faintly from inside.`); },
+  actions: {
+    examine_b_garden: function() {
+      if(!P.flags.b_garden_checked) {
+        P.flags.b_garden_checked = true;
+        narr(`Flowers close at noon. Vines grow toward the basement. Buried at the base of a rosebush: a <b>purple stone</b>.<br><br>${P.skill==='science' ? `${pname()} immediately recognizes this as an anomalous temporal marker — the ground here experiences <i>folded time</i>. An entry point to The Fold.` : `The stone feels warm. Wrong-warm. Like it's warm from a different sun.`}`);
+        addClue('The backwards garden at House B contains a purple stone — a Fold entry point.', true);
+        choices([{ text:'Take the purple stone', action:()=>{
+          narr(`You take the stone. The snow globe shudders. New destination unlocked, apparently.`);
+          P.flags.fold_unlocked = true; P.solvedMysteries.push('house_b'); P.flags.house_b_solved = true;
+          toast('Mystery Solved: House B 🏠 — The Fold is now accessible'); choices([]);
+        }}]);
+      } else { narr(`The backwards garden. Still backwards.`); choices([]); }
+    },
+    examine_b_door: function() {
+      narr(`The door is the wrong color. ${P.skill==='science' ? `${pname()} understands: this door exists in multiple timelines simultaneously. The house is a fold point.` : `The door hums. When ${pname()} touches it, the air shimmers briefly.`}`);
+      addClue('House B\'s door exists in multiple timelines simultaneously — a fold point.', true);
+      choices([]);
+    },
+    examine_b_window: function() {
+      narr(`Taped to the inside of the window, written backwards so it's readable from outside:<br><br><b>"The Fold shows what's missing. In The Fold, Alex doesn't exist. Go there last. — A.C."</b>`);
+      addClue('"In The Fold, Alex doesn\'t exist." — Alex\'s own note, readable from outside.', true);
+      choices([]);
+    }
+  }
+};
+
+ROOMS.fold = {
+  title: 'The Fold — Alternate Universe', timeline: 'fold', bg: drawFold,
+  hotspots: [
+    { id:'no_ones_room', label:"No One's Room", x:5, y:20, w:25, h:55, action:'examine_no_ones_room' },
+    { id:'fold_window', label:'Window', x:38, y:15, w:24, h:35, action:'examine_fold_window' },
+    { id:'fold_mirror_spot', label:'Mirror Spot', x:70, y:25, w:22, h:45, action:'examine_fold_mirror_spot' },
+  ],
+  nav: [{ label:'Shake Globe', action: ()=>useGlobe() }],
+  entry: function() {
+    if(!P.flags.fold_first) {
+      P.flags.fold_first = true; setTimeline('fold');
+      narr(`The snow globe vibrates purple. The world goes sideways.<br><br>${pname()} is in the house. Except not quite. The furniture is slightly wrong. The light is green-ish. The calendar is in a different language ${pname()} can almost read.<br><br>Everything is almost right, which is somehow more unsettling than everything being wrong.`);
+    } else { narr(`The Fold. Still slightly off. Still that unsettling almost-rightness.`); }
+  },
+  actions: {
+    examine_no_ones_room: function() {
+      narr(`Where Alex's room should be: a door that says <b>"No One's Room."</b><br><br>Inside: perfectly empty. Not dust-covered-empty but <i>never-existed-empty</i>. The only thing in the room: a small photograph, face-down on the floor.<br><br>You turn it over. It's the same photo as the basement — Alex holding the snow globe. Except in this version, Alex isn't in it. Just the snow globe, floating, holding itself.`);
+      addClue('In The Fold, Alex\'s room is "No One\'s Room." The basement photo exists without Alex in it.', true);
+      choices([]);
+    },
+    examine_fold_window: function() {
+      narr(`The window shows a green sky. The neighborhood is the same layout but all houses are slightly different colors. No cars. No people.<br><br>The diner sign reads: <b>"PETE'S WASN'T HERE"</b>.<br><br>${pname()} decides The Fold is mostly sad.`);
+      addClue('"Pete\'s Wasn\'t Here" — In The Fold, Pete\'s Diner doesn\'t exist.', false);
+      choices([]);
+    },
+    examine_fold_mirror_spot: function() {
+      if(!hasItem('fold_mirror')) {
+        narr(`An empty wall. A nail where a mirror was. The nail is the wrong shape. Slightly too many sides.`);
+        choices([]);
+      } else {
+        narr(`${pname()} holds up the Fold Mirror. It shows the room as it <i>should be</i> — Alex's room, books, notes, the globe shelf.<br><br>In the reflection: a door. Not the door they came through. A different door. An exit.<br><br>The mirror shows them how to leave The Fold.`);
+        P.solvedMysteries.push('fold'); P.flags.house_c_solved = true;
+        toast('Mystery Solved: The Fold 🪞');
+        choices([{ text:'Step through the mirror door', action:()=>{
+          narr(`The door is actually there — it just requires the mirror to see it. ${pname()} steps through.<br><br>The house again. The real house. Everything the right color.`);
+          P.flags.fold_escaped = true; goTo('living_room');
+        }}]);
+      }
+    }
+  }
+};
+
+function setTimeline(tl) {
+  P.timeline = tl;
+  var badge = document.getElementById('timeline-badge');
+  badge.className = 'timeline-badge';
+  if(tl==='1993'){ badge.classList.add('tl-1993'); badge.textContent='1993'; }
+  else if(tl==='2004'){ badge.classList.add('tl-2004'); badge.textContent='2004'; }
+  else if(tl==='prehistoric'){ badge.classList.add('tl-dino'); badge.textContent='65M BC'; }
+  else if(tl==='2099'){ badge.classList.add('tl-2099'); badge.textContent='2099'; }
+  else if(tl==='fold'){ badge.classList.add('tl-fold'); badge.textContent='The Fold'; }
+  else { badge.classList.add('tl-unknown'); badge.textContent='???'; }
+}
+
+function useGlobe() {
+  if(!hasItem('snow_globe')) { narr(`${pname()} doesn't have the snow globe yet.`); choices([]); return; }
+  var destinations = [
+    { label:'🔴 Shake red (1993)', action:()=>travelTo('1993','living_room'), always:true },
+    { label:'🔵 Shake blue (2004)', action:()=>travelTo('2004','living_room'), always:true },
+    { label:'🟤 Shake brown (Prehistoric)', action:()=>travelTo('prehistoric','prehistoric'), always:hasItem('gerald_tooth')||!!P.flags.knows_gerald },
+    { label:'⚪ Shake silver (2099)', action:()=>travelTo('2099','living_room'), always:P.alexClueCount>=3 },
+    { label:'🟣 Shake purple (The Fold)', action:()=>travelTo('fold','fold'), always:!!P.flags.fold_unlocked },
+    { label:'Cancel', action:()=>choices([]), always:true },
+  ];
+  narr(`${pname()} holds the snow globe. It's warm. The snow inside shifts.<br><br>Where to?`);
+  choices(destinations.filter(d=>d.always));
+}
+
+function travelTo(timeline, room) {
+  var flash = document.getElementById('globe-flash');
+  flash.classList.add('active');
+  setTimeout(()=>{ flash.classList.remove('active'); setTimeline(timeline); P.timeline=timeline; goTo(room); }, 500);
+}
+
+function goTo(roomId) {
+  P.location = roomId;
+  var room = ROOMS[roomId];
+  if(!room) { narr(`[Room "${roomId}" not found]`); return; }
+  document.getElementById('location-display').textContent = room.title;
+  renderScene(room); renderHotspots(room); renderNav(room);
+  room.entry();
+}
+
+function runAction(roomId, actionId) {
+  var room = ROOMS[roomId];
+  if(!room || !room.actions) return;
+  var action = room.actions[actionId];
+  if(typeof action === 'function') action();
+}
+
+function narr(html) { document.getElementById('narr-text').innerHTML = html; choices([]); }
+
+function choices(opts) {
+  var row = document.getElementById('choice-row');
+  row.innerHTML = '';
+  if(hasItem('snow_globe') && opts.length > 0) {
+    var gb = document.createElement('button');
+    gb.className='choice-btn'; gb.style.borderColor='#8a5aaa'; gb.style.color='#aa7acc';
+    gb.textContent='🔮 Use Globe'; gb.onclick = useGlobe; row.appendChild(gb);
+  }
+  opts.forEach(function(opt) {
+    var btn = document.createElement('button');
+    btn.className='choice-btn'; btn.textContent = opt.label||opt.text; btn.onclick = opt.action;
+    row.appendChild(btn);
+  });
+}
+
+function renderNav(room) {
+  var bar = document.getElementById('nav-bar'); bar.innerHTML = '';
+  var nav = room.nav || [];
+  nav.forEach(function(n) {
+    var btn = document.createElement('button'); btn.className='nav-btn'; btn.textContent=n.label;
+    if(n.room) btn.onclick = ()=>goTo(n.room);
+    else if(n.action) btn.onclick = n.action;
+    if(n.disabled && n.disabled()) btn.disabled = true;
+    bar.appendChild(btn);
+  });
+  if(hasItem('snow_globe')) {
+    var gb = document.createElement('button'); gb.className='nav-btn';
+    gb.style.borderColor='#6a3a8a55'; gb.style.color='#8a5aaa';
+    gb.textContent='🔮 Globe'; gb.onclick = useGlobe; bar.appendChild(gb);
+  }
+}
+
+function renderHotspots(room) {
+  var container = document.getElementById('hotspot-container'); container.innerHTML = '';
+  if(!room.hotspots) return;
+  room.hotspots.forEach(function(hs) {
+    var div = document.createElement('div'); div.className='hotspot';
+    div.style.left=hs.x+'%'; div.style.top=hs.y+'%'; div.style.width=hs.w+'%'; div.style.height=hs.h+'%';
+    var lbl = document.createElement('span'); lbl.className='hotspot-label'; lbl.textContent=hs.label;
+    div.appendChild(lbl);
+    div.onclick = function() { if(typeof hs.action==='function') hs.action(); else runAction(P.location, hs.action); };
+    container.appendChild(div);
+  });
+}
+
+function renderScene(room) {
+  var svg = document.getElementById('scene-svg');
+  svg.innerHTML = room.bg ? room.bg(400, 260, P.timeline) : '<rect width="400" height="260" fill="#e8e0d0"/>';
+}
+
+function getTLColors(tl) {
+  if(tl==='1993') return { wall:'#e8d8b0', floor:'#c8a870', sky:'#87ceeb', accent:'#c44422' };
+  if(tl==='2004') return { wall:'#d8e8d0', floor:'#a8b890', sky:'#6aa0c8', accent:'#4a6fa5' };
+  if(tl==='prehistoric') return { wall:'#a8c870', floor:'#8a6a2a', sky:'#88cc44', accent:'#5a8a1a' };
+  if(tl==='2099') return { wall:'#c0d8e8', floor:'#8090b0', sky:'#1a3a5a', accent:'#2a8acf' };
+  if(tl==='fold') return { wall:'#d0c8e8', floor:'#9080a0', sky:'#4a6a2a', accent:'#7a4a9a' };
+  return { wall:'#e8e0d0', floor:'#c0a880', sky:'#b8b0a0', accent:'#c8a84b' };
+}
+  function drawLivingRoom(W,H,tl) {
+  var c = getTLColors(tl);
+  var isF = tl==='fold';
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.06}" fill="${c.accent}33"/>
+  <line x1="0" y1="${H*.06}" x2="${W}" y2="${H*.06}" stroke="${c.accent}88" stroke-width="1.5"/>
+  <rect x="0" y="${H*.7}" width="${W}" height="${H*.3}" fill="${c.floor}"/>
+  <line x1="0" y1="${H*.7}" x2="${W}" y2="${H*.7}" stroke="${c.accent}88" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`<line x1="${W*(i*.25)}" y1="${H*.7}" x2="${W*(i*.25+.02)}" y2="${H}" stroke="${c.accent}22" stroke-width="1"/>`).join('')}
+  <rect x="${W*.04}" y="${H*.22}" width="${W*.25}" height="${H*.48}" fill="${c.accent}18" rx="3" stroke="${c.accent}44" stroke-width="1.5"/>
+  <rect x="${W*.06}" y="${H*.24}" width="${W*.21}" height="${H*.3}" fill="#0d0d1a" rx="3"/>
+  <rect x="${W*.065}" y="${H*.245}" width="${W*.2}" height="${H*.285}" fill="${tl==='1993'?'#1a2a8a':tl==='2004'?'#1a3a1a':tl==='2099'?'#003355':'#0a0a15'}" rx="2"/>
+  ${tl==='1993'?`<text x="${W*.1}" y="${H*.39}" font-size="9" fill="#6688ff" font-family="monospace" opacity=".8">CH 3</text><text x="${W*.1}" y="${H*.48}" font-size="6" fill="#4466cc" font-family="monospace">NO SIGNAL</text>`:''}
+  ${tl==='2099'?`<rect x="${W*.075}" y="${H*.26}" width="${W*.185}" height="${H*.26}" fill="#001a33" rx="1"/><text x="${W*.1}" y="${H*.39}" font-size="7" fill="#00ccff" font-family="monospace">HOLO-VID ON</text>`:''}
+  <ellipse cx="${W*.11}" cy="${H*.29}" rx="${W*.025}" ry="${H*.025}" fill="#ffffff" opacity=".07"/>
+  <rect x="${W*.06}" y="${H*.53}" width="${W*.21}" height="${H*.07}" fill="${c.accent}55" rx="2"/>
+  <rect x="${W*.12}" y="${H*.59}" width="${W*.04}" height="${H*.1}" fill="${c.accent}44"/>
+  <rect x="${W*.19}" y="${H*.59}" width="${W*.04}" height="${H*.1}" fill="${c.accent}44"/>
+  <rect x="${W*.27}" y="${H*.52}" width="${W*.46}" height="${H*.18}" fill="${c.accent}88" rx="6" stroke="${c.accent}" stroke-width="1.5"/>
+  <rect x="${W*.27}" y="${H*.44}" width="${W*.46}" height="${H*.1}" fill="${c.accent}66" rx="5" stroke="${c.accent}55" stroke-width="1"/>
+  <rect x="${W*.25}" y="${H*.46}" width="${W*.05}" height="${H*.24}" fill="${c.accent}99" rx="4"/>
+  <rect x="${W*.7}" y="${H*.46}" width="${W*.05}" height="${H*.24}" fill="${c.accent}99" rx="4"/>
+  <line x1="${W*.5}" y1="${H*.52}" x2="${W*.5}" y2="${H*.7}" stroke="${c.accent}44" stroke-width="1.5"/>
+  <rect x="${W*.29}" y="${H*.68}" width="${W*.025}" height="${H*.05}" fill="${c.accent}88" rx="1"/>
+  <rect x="${W*.68}" y="${H*.68}" width="${W*.025}" height="${H*.05}" fill="${c.accent}88" rx="1"/>
+  <rect x="${W*.33}" y="${H*.63}" width="${W*.32}" height="${H*.07}" fill="${c.floor}ee" stroke="${c.accent}88" stroke-width="1.5" rx="3"/>
+  <circle cx="${W*.44}" cy="${H*.61}" r="${W*.025}" fill="#c8e8ff" stroke="#8ab8e8" stroke-width="1"/>
+  <circle cx="${W*.44}" cy="${H*.61}" r="${W*.015}" fill="#a8d8ff" opacity=".7"/>
+  <rect x="${W*.51}" y="${H*.615}" width="${W*.05}" height="${H*.03}" fill="#e8a020" rx="2" transform="rotate(-5 ${W*.53} ${H*.63})"/>
+  <rect x="${W*.73}" y="${H*.1}" width="${W*.23}" height="${H*.6}" fill="${c.accent}22" rx="2" stroke="${c.accent}66" stroke-width="1.5"/>
+  ${[0,1,2,3].map(i=>`<rect x="${W*.74}" y="${H*(.2+i*.12)}" width="${W*.21}" height="${H*.018}" fill="${c.accent}88"/>`).join('')}
+  ${[0,1,2].map(i=>`<rect x="${W*(.745)}" y="${H*(.13+i*.12)}" width="${W*.03}" height="${H*.065}" fill="${['#c44','#4488aa','#88a840'][i]}" rx="1"/><rect x="${W*(.778)}" y="${H*(.13+i*.12)}" width="${W*.025}" height="${H*.065}" fill="${['#aa8820','#cc4488','#4466cc'][i]}" rx="1"/><rect x="${W*(.806)}" y="${H*(.13+i*.12)}" width="${W*.035}" height="${H*.065}" fill="${['#44aa66','#aa4422','#88aa44'][i]}" rx="1"/><rect x="${W*(.844)}" y="${H*(.13+i*.12)}" width="${W*.028}" height="${H*.065}" fill="${['#6644aa','#2288aa','#cc8840'][i]}" rx="1"/>`).join('')}
+  <rect x="${W*.39}" y="${H*.1}" width="${W*.22}" height="${H*.32}" fill="${c.sky}cc" stroke="${c.accent}88" stroke-width="2" rx="2"/>
+  <line x1="${W*.5}" y1="${H*.1}" x2="${W*.5}" y2="${H*.42}" stroke="${c.accent}88" stroke-width="1.5"/>
+  <line x1="${W*.39}" y1="${H*.26}" x2="${W*.61}" y2="${H*.26}" stroke="${c.accent}88" stroke-width="1.5"/>
+  <rect x="${W*.37}" y="${H*.42}" width="${W*.26}" height="${H*.025}" fill="${c.accent}88" rx="1"/>
+  <rect x="0" y="${H*.93}" width="${W}" height="${H*.07}" fill="${c.accent}33"/>
+  <line x1="0" y1="${H*.93}" x2="${W}" y2="${H*.93}" stroke="${c.accent}55" stroke-width="1"/>
+  ${isF?`<rect width="${W}" height="${H}" fill="#7a4a9a11"/><rect width="${W}" height="${H}" fill="none" stroke="#9860cc" stroke-width="3" opacity=".4"/>`:''}
+  `;
+}
+
+function drawKitchen(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.05}" fill="${c.accent}22"/>
+  <line x1="0" y1="${H*.05}" x2="${W}" y2="${H*.05}" stroke="${c.accent}66" stroke-width="1"/>
+  <rect x="0" y="${H*.72}" width="${W}" height="${H*.28}" fill="${c.floor}"/>
+  <line x1="0" y1="${H*.72}" x2="${W}" y2="${H*.72}" stroke="${c.accent}99" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`${[0,1].map(j=>`<rect x="${W*(i*.25)}" y="${H*(.72+j*.14)}" width="${W*.25}" height="${H*.14}" fill="none" stroke="${c.accent}22" stroke-width=".5"/>`).join('')}`).join('')}
+  <rect x="${W*.02}" y="${H*.08}" width="${W*.42}" height="${H*.22}" fill="${c.accent}55" rx="3" stroke="${c.accent}99" stroke-width="1.5"/>
+  <rect x="${W*.04}" y="${H*.1}" width="${W*.18}" height="${H*.18}" fill="${c.accent}33" rx="2"/>
+  <rect x="${W*.24}" y="${H*.1}" width="${W*.18}" height="${H*.18}" fill="${c.accent}33" rx="2"/>
+  <rect x="${W*.12}" y="${H*.185}" width="${W*.04}" height="${H*.015}" fill="${c.accent}cc" rx="1"/>
+  <rect x="${W*.32}" y="${H*.185}" width="${W*.04}" height="${H*.015}" fill="${c.accent}cc" rx="1"/>
+  <rect x="0" y="${H*.35}" width="${W*.52}" height="${H*.04}" fill="${c.accent}cc" rx="1"/>
+  <rect x="${W*.02}" y="${H*.39}" width="${W*.48}" height="${H*.33}" fill="${c.accent}44" rx="3" stroke="${c.accent}88" stroke-width="1.5"/>
+  <rect x="${W*.04}" y="${H*.41}" width="${W*.2}" height="${H*.28}" fill="${c.accent}22" rx="2"/>
+  <rect x="${W*.27}" y="${H*.41}" width="${W*.2}" height="${H*.28}" fill="${c.accent}22" rx="2"/>
+  <rect x="${W*.12}" y="${H*.54}" width="${W*.04}" height="${H*.015}" fill="${c.accent}cc" rx="1"/>
+  <rect x="${W*.35}" y="${H*.54}" width="${W*.04}" height="${H*.015}" fill="${c.accent}cc" rx="1"/>
+  <rect x="${W*.29}" y="${H*.36}" width="${W*.18}" height="${H*.03}" fill="#8899aa" rx="1"/>
+  <ellipse cx="${W*.38}" cy="${H*.365}" rx="${W*.04}" ry="${H*.015}" fill="#667788"/>
+  <rect x="${W*.375}" y="${H*.32}" width="${W*.01}" height="${H*.05}" fill="#888" rx="1"/>
+  <rect x="${W*.36}" y="${H*.32}" width="${W*.035}" height="${H*.01}" fill="#888" rx="1"/>
+  <rect x="${W*.56}" y="${H*.08}" width="${W*.18}" height="${H*.24}" fill="#f5f0e8" stroke="${c.accent}88" stroke-width="1.5" rx="2"/>
+  <rect x="${W*.57}" y="${H*.09}" width="${W*.16}" height="${H*.06}" fill="${c.accent}cc" rx="1"/>
+  ${tl==='1993'?`<text x="${W*.585}" y="${H*.135}" font-size="6" fill="#fff" font-family="monospace" font-weight="bold">JUNE 1993</text>`:''}
+  ${tl==='2004'?`<text x="${W*.575}" y="${H*.135}" font-size="6" fill="#fff" font-family="monospace" font-weight="bold">MARCH 2004</text>`:''}
+  ${[0,1,2].map(i=>`<line x1="${W*.57}" y1="${H*(.17+i*.05)}" x2="${W*.73}" y2="${H*(.17+i*.05)}" stroke="${c.accent}44" stroke-width=".5"/>`).join('')}
+  <rect x="${W*.76}" y="${H*.29}" width="${W*.18}" height="${H*.08}" fill="#333" rx="3"/>
+  <rect x="${W*.78}" y="${H*.31}" width="${W*.07}" height="${H*.04}" fill="#555" rx="2"/>
+  <circle cx="${W*.88}" cy="${H*.33}" r="${W*.015}" fill="#cc4422" opacity=".8"/>
+  <rect x="${W*.54}" y="${H*.32}" width="${W*.1}" height="${H*.05}" fill="#888" rx="2"/>
+  <rect x="${W*.56}" y="${H*.3}" width="${W*.025}" height="${H*.025}" fill="#555" rx="1"/>
+  <rect x="${W*.595}" y="${H*.3}" width="${W*.025}" height="${H*.025}" fill="#555" rx="1"/>
+  <rect x="${W*.76}" y="${H*.08}" width="${W*.2}" height="${H*.2}" fill="${c.sky}cc" stroke="${c.accent}88" stroke-width="1.5" rx="2"/>
+  <line x1="${W*.86}" y1="${H*.08}" x2="${W*.86}" y2="${H*.28}" stroke="${c.accent}66" stroke-width="1"/>
+  <line x1="${W*.76}" y1="${H*.18}" x2="${W*.96}" y2="${H*.18}" stroke="${c.accent}66" stroke-width="1"/>
+  <rect x="0" y="${H*.95}" width="${W}" height="${H*.05}" fill="${c.accent}22"/>
+  `;
+}
+
+function drawBasement(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H}" fill="#141210"/>
+  <rect x="0" y="${H*.75}" width="${W}" height="${H*.25}" fill="#1e1c14"/>
+  <line x1="0" y1="${H*.75}" x2="${W}" y2="${H*.75}" stroke="#4a3a2a66" stroke-width="2"/>
+  <line x1="${W*.1}" y1="${H*.78}" x2="${W*.18}" y2="${H*.95}" stroke="#2a2818" stroke-width="1" opacity=".5"/>
+  <line x1="${W*.6}" y1="${H*.8}" x2="${W*.7}" y2="${H*.9}" stroke="#2a2818" stroke-width="1" opacity=".4"/>
+  <circle cx="${W*.5}" cy="${H*.08}" r="${W*.02}" fill="#ffe8a0" opacity=".9"/>
+  <ellipse cx="${W*.5}" cy="${H*.08}" rx="${W*.15}" ry="${H*.3}" fill="#ffe8a022"/>
+  <line x1="${W*.5}" y1="0" x2="${W*.5}" y2="${H*.07}" stroke="#888" stroke-width="1.5"/>
+  <rect x="${W*.06}" y="${H*.55}" width="${W*.42}" height="${H*.06}" fill="#4a3820" rx="2" stroke="#6a5030" stroke-width="1.5"/>
+  <rect x="${W*.07}" y="${H*.35}" width="${W*.4}" height="${H*.22}" fill="#3a2c18" rx="2" stroke="#5a4428" stroke-width="1.5"/>
+  <rect x="${W*.09}" y="${H*.6}" width="${W*.03}" height="${H*.18}" fill="#3a2818" rx="1"/>
+  <rect x="${W*.42}" y="${H*.6}" width="${W*.03}" height="${H*.18}" fill="#3a2818" rx="1"/>
+  <rect x="${W*.1}" y="${H*.37}" width="${W*.15}" height="${H*.17}" fill="#e8e0c8" rx="1" transform="rotate(-3 ${W*.17} ${H*.45})"/>
+  <rect x="${W*.24}" y="${H*.38}" width="${W*.12}" height="${H*.15}" fill="#f0e8d0" rx="1" transform="rotate(2 ${W*.3} ${H*.45})"/>
+  <line x1="${W*.03}" y1="${H*.2}" x2="${W*.03}" y2="${H*.55}" stroke="#555" stroke-width="2"/>
+  <rect x="${W*.01}" y="${H*.25}" width="${W*.04}" height="${H*.03}" fill="#888" rx="1"/>
+  <rect x="${W*.01}" y="${H*.33}" width="${W*.04}" height="${H*.05}" fill="#666" rx="1"/>
+  <rect x="${W*.01}" y="${H*.42}" width="${W*.04}" height="${H*.08}" fill="#777" rx="1"/>
+  <rect x="${W*.54}" y="${H*.15}" width="${W*.02}" height="${H*.62}" fill="#3a2818" rx="1"/>
+  <rect x="${W*.88}" y="${H*.15}" width="${W*.02}" height="${H*.62}" fill="#3a2818" rx="1"/>
+  ${[0,1,2,3,4].map(i=>`<rect x="${W*.54}" y="${H*(.18+i*.12)}" width="${W*.36}" height="${H*.018}" fill="#4a3820" rx="1"/><rect x="${W*.56}" y="${H*(.2+i*.12)}" width="${W*.08}" height="${H*.09}" fill="#2a2418" rx="1"/><rect x="${W*.66}" y="${H*(.2+i*.12)}" width="${W*.1}" height="${H*.09}" fill="#221e14" rx="1"/><rect x="${W*.78}" y="${H*(.2+i*.12)}" width="${W*.08}" height="${H*.09}" fill="#2a2418" rx="1"/>`).join('')}
+  <rect x="${W*.7}" y="${H*.62}" width="${W*.15}" height="${H*.1}" fill="#1a1a2a" stroke="#c8a84b55" stroke-width="1.5" rx="2"/>
+  <rect x="${W*.75}" y="${H*.66}" width="${W*.05}" height="${H*.03}" fill="#c8a84b33" rx="1"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.16}" ry="${H*.1}" fill="#0033aa08"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.1}" ry="${H*.065}" fill="#2255cc15"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.065}" ry="${H*.04}" fill="#4488ff30"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.035}" ry="${H*.022}" fill="#88aaff70"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.015}" ry="${H*.01}" fill="#aaccffcc"/>
+  <rect x="${W*.265}" y="${H*.66}" width="${W*.07}" height="${H*.04}" fill="#1a2a4a" rx="3" stroke="#4488ff" stroke-width="1"/>
+  `;
+}
+
+function drawAttic(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H}" fill="#c0a878"/>
+  <polygon points="0,0 ${W},0 ${W},${H*.55} ${W*.5},${H*.1} 0,${H*.55}" fill="#a08850"/>
+  <polygon points="0,${H*.55} ${W*.5},${H*.1} ${W},${H*.55}" fill="#b09060" opacity=".5"/>
+  <line x1="${W*.5}" y1="${H*.08}" x2="0" y2="${H*.55}" stroke="#7a6030" stroke-width="3"/>
+  <line x1="${W*.5}" y1="${H*.08}" x2="${W}" y2="${H*.55}" stroke="#7a6030" stroke-width="3"/>
+  <line x1="${W*.1}" y1="${H*.32}" x2="${W*.9}" y2="${H*.32}" stroke="#8a7040" stroke-width="2.5"/>
+  <rect x="0" y="${H*.78}" width="${W}" height="${H*.22}" fill="#9a8050"/>
+  <line x1="0" y1="${H*.78}" x2="${W}" y2="${H*.78}" stroke="#7a6030" stroke-width="2"/>
+  ${[1,2,3].map(i=>`<line x1="${W*(i*.25)}" y1="${H*.78}" x2="${W*(i*.25)}" y2="${H}" stroke="#7a6030" stroke-width="1" opacity=".4"/>`).join('')}
+  <rect x="${W*.04}" y="${H*.58}" width="${W*.26}" height="${H*.2}" fill="#b09860" rx="3" stroke="#8a7040" stroke-width="1.5"/>
+  <rect x="${W*.05}" y="${H*.45}" width="${W*.24}" height="${H*.15}" fill="#a08850" rx="3" stroke="#8a7040" stroke-width="1.5"/>
+  <rect x="${W*.1}" y="${H*.6}" width="${W*.14}" height="${H*.015}" fill="#c8b070" rx="1"/>
+  <text x="${W*.09}" y="${H*.65}" font-size="6" fill="#7a6030" font-family="monospace">CHILDHOOD</text>
+  <text x="${W*.09}" y="${H*.52}" font-size="6" fill="#7a6030" font-family="monospace">MISC</text>
+  <rect x="${W*.6}" y="${H*.52}" width="${W*.34}" height="${H*.26}" fill="#6a5030" rx="4" stroke="#4a3820" stroke-width="2"/>
+  <rect x="${W*.6}" y="${H*.52}" width="${W*.34}" height="${H*.03}" fill="#8a7040" rx="2"/>
+  <rect x="${W*.745}" y="${H*.63}" width="${W*.04}" height="${H*.04}" fill="#c8a84b" rx="2"/>
+  <rect x="${W*.76}" y="${H*.65}" width="${W*.01}" height="${H*.02}" fill="#8a7030"/>
+  <rect x="${W*.63}" y="${H*.535}" width="${W*.025}" height="${H*.025}" fill="#c8a84b" rx="1"/>
+  <rect x="${W*.89}" y="${H*.535}" width="${W*.025}" height="${H*.025}" fill="#c8a84b" rx="1"/>
+  <rect x="${W*.4}" y="${H*.11}" width="${W*.2}" height="${H*.18}" fill="#d8c890" stroke="#8a7040" stroke-width="2" rx="2"/>
+  <rect x="${W*.445}" y="${H*.115}" width="${W*.11}" height="${H*.085}" fill="#e8d8a0"/>
+  <line x1="${W*.5}" y1="${H*.11}" x2="${W*.5}" y2="${H*.29}" stroke="#8a7040" stroke-width="1"/>
+  <line x1="${W*.4}" y1="${H*.2}" x2="${W*.6}" y2="${H*.2}" stroke="#8a7040" stroke-width="1"/>
+  <circle cx="${W*.35}" cy="${H*.4}" r="1.5" fill="#e8d8a0" opacity=".5"/>
+  <circle cx="${W*.65}" cy="${H*.35}" r="1" fill="#e8d8a0" opacity=".4"/>
+  <path d="M ${W*.95} ${H*.08} Q ${W*.85} ${H*.15} ${W*.92} ${H*.22}" stroke="#c8b890" stroke-width=".8" fill="none" opacity=".5"/>
+  `;
+}
+
+function drawHallway(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.06}" fill="${c.accent}22"/>
+  <line x1="0" y1="${H*.06}" x2="${W}" y2="${H*.06}" stroke="${c.accent}66" stroke-width="1"/>
+  <rect x="0" y="${H*.8}" width="${W}" height="${H*.2}" fill="${c.floor}"/>
+  <line x1="0" y1="${H*.8}" x2="${W}" y2="${H*.8}" stroke="${c.accent}88" stroke-width="2"/>
+  <line x1="0" y1="${H*.8}" x2="${W*.5}" y2="${H}" stroke="${c.accent}22" stroke-width="1"/>
+  <line x1="${W}" y1="${H*.8}" x2="${W*.5}" y2="${H}" stroke="${c.accent}22" stroke-width="1"/>
+  <rect x="${W*.04}" y="${H*.22}" width="${W*.2}" height="${H*.58}" fill="${c.floor}cc" stroke="${c.accent}77" stroke-width="2" rx="2"/>
+  <rect x="${W*.05}" y="${H*.23}" width="${W*.18}" height="${H*.44}" fill="${c.floor}88" rx="1"/>
+  <circle cx="${W*.21}" cy="${H*.53}" r="${W*.012}" fill="${c.accent}cc"/>
+  <circle cx="${W*.21}" cy="${H*.53}" r="${W*.007}" fill="${c.accent}"/>
+  <rect x="${W*.07}" y="${H*.25}" width="${W*.12}" height="${H*.05}" fill="${c.accent}44" rx="1"/>
+  <text x="${W*.08}" y="${H*.29}" font-size="6" fill="${c.accent}" font-family="serif">Alex's Room</text>
+  <rect x="${W*.38}" y="${H*.22}" width="${W*.2}" height="${H*.58}" fill="${c.floor}cc" stroke="${c.accent}66" stroke-width="2" rx="2"/>
+  <rect x="${W*.39}" y="${H*.23}" width="${W*.18}" height="${H*.44}" fill="${c.floor}77" rx="1"/>
+  <circle cx="${W*.55}" cy="${H*.53}" r="${W*.012}" fill="${c.accent}88"/>
+  <rect x="${W*.73}" y="${H*.1}" width="${W*.2}" height="${H*.22}" fill="${c.floor}aa" stroke="${c.accent}88" stroke-width="1.5" rx="2"/>
+  <line x1="${W*.83}" y1="${H*.1}" x2="${W*.83}" y2="${H*.32}" stroke="${c.accent}55" stroke-width="1"/>
+  <line x1="${W*.73}" y1="${H*.21}" x2="${W*.93}" y2="${H*.21}" stroke="${c.accent}55" stroke-width="1"/>
+  <text x="${W*.756}" y="${H*.18}" font-size="6" fill="${c.accent}aa" font-family="monospace">ATTIC</text>
+  <rect x="${W*.38}" y="${H*.63}" width="${W*.2}" height="${H*.37}" fill="${c.floor}bb" stroke="${c.accent}55" stroke-width="1.5" rx="2"/>
+  <circle cx="${W*.55}" cy="${H*.75}" r="${W*.01}" fill="${c.accent}88"/>
+  <text x="${W*.41}" y="${H*.69}" font-size="5" fill="${c.accent}88" font-family="monospace">BATH</text>
+  <rect x="${W*.62}" y="${H*.3}" width="${W*.09}" height="${H*.22}" fill="${c.accent}18" stroke="${c.accent}44" stroke-width="1" rx="1"/>
+  <rect x="0" y="${H*.93}" width="${W}" height="${H*.07}" fill="${c.accent}22"/>
+  <line x1="0" y1="${H*.93}" x2="${W}" y2="${H*.93}" stroke="${c.accent}44" stroke-width="1"/>
+  `;
+}
+  function drawBedroom1(W,H,tl) {
+  var c = getTLColors(tl);
+  var isF = tl==='fold';
+  var wallFill = isF?'#d0c8e8':c.wall;
+  var floorFill = isF?'#9080a0':c.floor;
+  var accentTone = isF?'#9860bb':c.accent;
+  return `
+  <rect width="${W}" height="${H}" fill="${wallFill}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.05}" fill="${accentTone}22"/>
+  <line x1="0" y1="${H*.05}" x2="${W}" y2="${H*.05}" stroke="${accentTone}55" stroke-width="1"/>
+  <rect x="0" y="${H*.75}" width="${W}" height="${H*.25}" fill="${floorFill}"/>
+  <line x1="0" y1="${H*.75}" x2="${W}" y2="${H*.75}" stroke="${accentTone}99" stroke-width="2"/>
+  <rect x="${W*.03}" y="${H*.1}" width="${W*.24}" height="${H*.65}" fill="${accentTone}22" rx="3" stroke="${accentTone}66" stroke-width="1.5"/>
+  ${[0,1,2,3].map(i=>`<rect x="${W*.03}" y="${H*(.1+i*.16)}" width="${W*.24}" height="${H*.018}" fill="${accentTone}88"/>`).join('')}
+  ${[0,1,2,3].map(row=>`${[0,1,2,3].map(col=>{var colors=['#c44','#48a','#8a4','#a84','#c84','#4a8','#88c','#ca4'];return `<rect x="${W*(.04+col*.055)}" y="${H*(.12+row*.16)}" width="${W*.04}" height="${H*.12}" fill="${colors[(row*4+col)%8]}" rx="1"/>`;}).join('')}`).join('')}
+  <rect x="${W*.56}" y="${H*.42}" width="${W*.4}" height="${H*.07}" fill="#5a4020" rx="2" stroke="#7a6030" stroke-width="1.5"/>
+  <rect x="${W*.58}" y="${H*.3}" width="${W*.36}" height="${H*.13}" fill="#4a3418" rx="2" stroke="#6a5028" stroke-width="1"/>
+  <rect x="${W*.6}" y="${H*.32}" width="${W*.14}" height="${H*.1}" fill="#f0ead8" rx="1" transform="rotate(-2 ${W*.67} ${H*.37})"/>
+  <rect x="${W*.74}" y="${H*.33}" width="${W*.16}" height="${H*.09}" fill="#e8e0c8" rx="1" transform="rotate(3 ${W*.82} ${H*.37})"/>
+  <line x1="${W*.65}" y1="${H*.44}" x2="${W*.72}" y2="${H*.44}" stroke="#c84" stroke-width="2"/>
+  <line x1="${W*.74}" y1="${H*.44}" x2="${W*.8}" y2="${H*.44}" stroke="#48a" stroke-width="2"/>
+  <rect x="${W*.6}" y="${H*.56}" width="${W*.2}" height="${H*.2}" fill="#4a3820" rx="3" stroke="#6a5030" stroke-width="1.5"/>
+  <rect x="${W*.62}" y="${H*.49}" width="${W*.16}" height="${H*.08}" fill="#5a4828" rx="2" stroke="#6a5030" stroke-width="1"/>
+  <rect x="${W*.32}" y="${H*.08}" width="${W*.2}" height="${H*.04}" fill="${accentTone}88" rx="1"/>
+  <rect x="${W*.3}" y="${H*.04}" width="${W*.24}" height="${H*.04}" fill="${accentTone}55" rx="1"/>
+  <circle cx="${W*.42}" cy="${H*.06}" r="${W*.022}" fill="#c8e8ff" stroke="#8ab8e8" stroke-width="1"/>
+  <circle cx="${W*.42}" cy="${H*.055}" r="${W*.012}" fill="#a8d8ff" opacity=".6"/>
+  <rect x="${W*.32}" y="${H*.52}" width="${W*.18}" height="${H*.48}" fill="${floorFill}cc" stroke="${accentTone}77" stroke-width="2" rx="2"/>
+  <rect x="${W*.34}" y="${H*.58}" width="${W*.14}" height="${H*.08}" fill="${accentTone}44" rx="2"/>
+  ${isF?`<text x="${W*.345}" y="${H*.635}" font-size="7" fill="${accentTone}" font-family="serif">No One's</text><text x="${W*.352}" y="${H*.655}" font-size="7" fill="${accentTone}" font-family="serif">Room</text>`:`<text x="${W*.348}" y="${H*.635}" font-size="8" fill="${accentTone}" font-family="serif">Alex's</text><text x="${W*.345}" y="${H*.655}" font-size="8" fill="${accentTone}" font-family="serif">Room</text>`}
+  <circle cx="${W*.47}" cy="${H*.68}" r="${W*.012}" fill="${accentTone}bb"/>
+  <rect x="${W*.56}" y="${H*.08}" width="${W*.38}" height="${H*.22}" fill="#c8a060" rx="3" stroke="#a08040" stroke-width="1.5"/>
+  <rect x="${W*.58}" y="${H*.1}" width="${W*.08}" height="${H*.07}" fill="#fffde8" rx="1" transform="rotate(-2 ${W*.62} ${H*.135})"/>
+  <rect x="${W*.68}" y="${H*.11}" width="${W*.1}" height="${H*.06}" fill="#e8f0ff" rx="1" transform="rotate(3 ${W*.73} ${H*.14})"/>
+  <rect x="${W*.79}" y="${H*.1}" width="${W*.07}" height="${H*.08}" fill="#ffe8e8" rx="1"/>
+  <circle cx="${W*.62}" cy="${H*.1}" r="2" fill="#c44" opacity=".8"/>
+  <circle cx="${W*.73}" cy="${H*.11}" r="2" fill="#48a" opacity=".8"/>
+  <circle cx="${W*.83}" cy="${H*.1}" r="2" fill="#8a4" opacity=".8"/>
+  <rect x="0" y="${H*.94}" width="${W}" height="${H*.06}" fill="${accentTone}22"/>
+  ${isF?`<rect width="${W}" height="${H}" fill="#7a4a9a0d"/>`:''}
+  `;
+}
+
+function drawBedroom2(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.05}" fill="${c.accent}18"/>
+  <line x1="0" y1="${H*.05}" x2="${W}" y2="${H*.05}" stroke="${c.accent}44" stroke-width="1"/>
+  <rect x="0" y="${H*.75}" width="${W}" height="${H*.25}" fill="${c.floor}"/>
+  <line x1="0" y1="${H*.75}" x2="${W}" y2="${H*.75}" stroke="${c.accent}88" stroke-width="2"/>
+  <rect x="${W*.22}" y="${H*.28}" width="${W*.56}" height="${H*.47}" fill="${c.floor}cc" stroke="${c.accent}66" stroke-width="2" rx="5"/>
+  <rect x="${W*.22}" y="${H*.22}" width="${W*.56}" height="${H*.1}" fill="${c.accent}88" rx="5" stroke="${c.accent}" stroke-width="1.5"/>
+  <rect x="${W*.28}" y="${H*.24}" width="${W*.18}" height="${H*.06}" fill="${c.accent}55" rx="3"/>
+  <rect x="${W*.52}" y="${H*.24}" width="${W*.18}" height="${H*.06}" fill="${c.accent}55" rx="3"/>
+  <rect x="${W*.27}" y="${H*.3}" width="${W*.22}" height="${H*.1}" fill="#f0ead8" rx="6" stroke="#d0c8b0" stroke-width="1"/>
+  <rect x="${W*.52}" y="${H*.3}" width="${W*.22}" height="${H*.1}" fill="#f0ead8" rx="6" stroke="#d0c8b0" stroke-width="1"/>
+  <rect x="${W*.23}" y="${H*.4}" width="${W*.54}" height="${H*.33}" fill="${c.accent}44" rx="4"/>
+  <rect x="${W*.23}" y="${H*.4}" width="${W*.54}" height="${H*.05}" fill="${c.accent}66" rx="4"/>
+  <rect x="${W*.24}" y="${H*.72}" width="${W*.03}" height="${H*.06}" fill="${c.accent}88" rx="1"/>
+  <rect x="${W*.72}" y="${H*.72}" width="${W*.03}" height="${H*.06}" fill="${c.accent}88" rx="1"/>
+  <rect x="${W*.77}" y="${H*.42}" width="${W*.17}" height="${H*.28}" fill="${c.accent}33" rx="3" stroke="${c.accent}55" stroke-width="1.5"/>
+  <rect x="${W*.81}" y="${H*.34}" width="${W*.05}" height="${H*.09}" fill="#a8d8ff66" stroke="#88b8cc" stroke-width="1" rx="2"/>
+  <rect x="${W*.03}" y="${H*.12}" width="${W*.16}" height="${H*.3}" fill="${c.sky}cc" stroke="${c.accent}88" stroke-width="1.5" rx="2"/>
+  <line x1="${W*.11}" y1="${H*.12}" x2="${W*.11}" y2="${H*.42}" stroke="${c.accent}66" stroke-width="1"/>
+  <line x1="${W*.03}" y1="${H*.27}" x2="${W*.19}" y2="${H*.27}" stroke="${c.accent}66" stroke-width="1"/>
+  <rect x="${W*.01}" y="${H*.1}" width="${W*.04}" height="${H*.35}" fill="${c.accent}55" rx="2"/>
+  <rect x="${W*.17}" y="${H*.1}" width="${W*.04}" height="${H*.35}" fill="${c.accent}55" rx="2"/>
+  <rect x="0" y="${H*.93}" width="${W}" height="${H*.07}" fill="${c.accent}18"/>
+  `;
+}
+
+function drawGarage(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H}" fill="#7a7870"/>
+  <rect x="0" y="${H*.78}" width="${W}" height="${H*.22}" fill="#5a5848"/>
+  <line x1="0" y1="${H*.78}" x2="${W}" y2="${H*.78}" stroke="#3a3830" stroke-width="2"/>
+  <rect x="${W*.42}" y="${H*.83}" width="${W*.08}" height="${H*.04}" fill="#3a3828" rx="1"/>
+  <line x1="${W*.12}" y1="${H*.82}" x2="${W*.2}" y2="${H*.95}" stroke="#3a3828" stroke-width="1" opacity=".5"/>
+  <rect x="0" y="0" width="${W}" height="${H*.78}" fill="#6a6860"/>
+  <rect x="${W*.08}" y="${H*.05}" width="${W*.56}" height="${H*.73}" fill="#5a5848" rx="2" stroke="#3a3830" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`<rect x="${W*.1}" y="${H*(.08+i*.17)}" width="${W*.52}" height="${H*.15}" fill="#525040" rx="1" stroke="#3a3828" stroke-width="1"/><line x1="${W*.36}" y1="${H*(.08+i*.17)}" x2="${W*.36}" y2="${H*(.23+i*.17)}" stroke="#3a3828" stroke-width=".8"/>`).join('')}
+  <rect x="${W*.31}" y="${H*.45}" width="${W*.1}" height="${H*.03}" fill="#888880" rx="2"/>
+  <rect x="${W*.68}" y="${H*.05}" width="${W*.3}" height="${H*.73}" fill="#5a5040" stroke="#3a3028" stroke-width="1"/>
+  ${[0,1,2,3,4].map(row=>[0,1,2].map(col=>`<circle cx="${W*(.72+col*.08)}" cy="${H*(.12+row*.14)}" r="2" fill="#3a3028" opacity=".6"/>`).join('')).join('')}
+  <rect x="${W*.71}" y="${H*.15}" width="${W*.07}" height="${H*.03}" fill="#888" rx="1"/>
+  <line x1="${W*.745}" y1="${H*.15}" x2="${W*.745}" y2="${H*.28}" stroke="#666" stroke-width="2"/>
+  <rect x="${W*.72}" y="${H*.27}" width="${W*.05}" height="${H*.02}" fill="#888" rx="1"/>
+  <rect x="${W*.82}" y="${H*.12}" width="${W*.02}" height="${H*.18}" fill="#777" rx="1"/>
+  <rect x="${W*.79}" y="${H*.24}" width="${W*.08}" height="${H*.025}" fill="#888" rx="1"/>
+  <rect x="${W*.68}" y="${H*.48}" width="${W*.28}" height="${H*.3}" fill="#4a4038" rx="3" stroke="#3a3028" stroke-width="1.5"/>
+  <rect x="${W*.75}" y="${H*.55}" width="${W*.08}" height="${H*.02}" fill="#888" rx="1"/>
+  <rect x="${W*.75}" y="${H*.65}" width="${W*.08}" height="${H*.02}" fill="#888" rx="1"/>
+  <rect x="${W*.02}" y="${H*.48}" width="${W*.62}" height="${H*.3}" fill="#4a4838" rx="8" stroke="#3a3828" stroke-width="1.5"/>
+  <line x1="${W*.15}" y1="${H*.5}" x2="${W*.12}" y2="${H*.76}" stroke="#3a3828" stroke-width="1" opacity=".5"/>
+  <line x1="${W*.4}" y1="${H*.48}" x2="${W*.38}" y2="${H*.78}" stroke="#3a3828" stroke-width="1" opacity=".4"/>
+  <ellipse cx="${W*.18}" cy="${H*.5}" rx="${W*.06}" ry="${H*.04}" fill="#555548" opacity=".5"/>
+  <ellipse cx="${W*.5}" cy="${H*.5}" rx="${W*.06}" ry="${H*.04}" fill="#555548" opacity=".5"/>
+  `;
+}
+
+function drawBackyard(W,H,tl) {
+  var c=getTLColors(tl),isFold=tl==='fold',is99=tl==='2099';
+  var skyCol=isFold?'#3a5a2a':is99?'#0a1a2a':c.sky;
+  var grassCol=isFold?'#4a5a3a':is99?'#3a4a3a':'#6a9840';
+  var grassDark=isFold?'#3a4a2a':is99?'#2a3a2a':'#5a8030';
+  return `
+  <rect width="${W}" height="${H*.55}" fill="${skyCol}"/>
+  ${isFold?`<ellipse cx="${W*.2}" cy="${H*.15}" rx="${W*.18}" ry="${H*.08}" fill="#5a7a3a" opacity=".4"/><ellipse cx="${W*.7}" cy="${H*.2}" rx="${W*.2}" ry="${H*.07}" fill="#4a6a2a" opacity=".4"/>`:is99?`<ellipse cx="${W*.5}" cy="${H*.3}" rx="${W*.5}" ry="${H*.25}" fill="#2a4a8a" opacity=".3"/><rect x="${W*.6}" y="${H*.1}" width="${W*.06}" height="${H*.3}" fill="#2a3a5a" opacity=".5"/><rect x="${W*.72}" y="${H*.15}" width="${W*.05}" height="${H*.25}" fill="#2a3a5a" opacity=".4"/>``:`<ellipse cx="${W*.25}" cy="${H*.15}" rx="${W*.15}" ry="${H*.07}" fill="#fff" opacity=".6"/><ellipse cx="${W*.65}" cy="${H*.2}" rx="${W*.12}" ry="${H*.06}" fill="#fff" opacity=".5"/>`}
+  <rect x="0" y="${H*.5}" width="${W}" height="${H*.5}" fill="${grassCol}"/>
+  <rect x="0" y="${H*.7}" width="${W}" height="${H*.3}" fill="${grassDark}"/>
+  <line x1="0" y1="${H*.55}" x2="${W}" y2="${H*.55}" stroke="${grassDark}" stroke-width="1" opacity=".5"/>
+  <rect x="0" y="${H*.38}" width="${W}" height="${H*.05}" fill="${isFold?'#5a4a6a':'#9a8060'}" rx="1"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${W*(i*.13)}" y="${H*.32}" width="${W*.02}" height="${H*.12}" fill="${isFold?'#6a5a7a':'#a89070'}" rx="1"/>`).join('')}
+  <rect x="${W*.35}" y="${H*.54}" width="${W*.25}" height="${H*.14}" fill="${isFold?'#5a4a3a':'#6a4a2a'}" rx="4" stroke="${isFold?'#4a3a4a':'#5a3a1a'}" stroke-width="1.5"/>
+  ${isFold?[0,1,2,3].map(i=>`<ellipse cx="${W*(.38+i*.06)}" cy="${H*(.52+Math.sin(i)*.04)}" rx="${W*.02}" ry="${H*.05}" fill="#8844aa" opacity=".8"/>`).join(''):[0,1,2,3].map(i=>`<ellipse cx="${W*(.38+i*.06)}" cy="${H*.54}" rx="${W*.018}" ry="${H*.06}" fill="${['#cc4488','#44aa44','#cc8844','#4488cc'][i]}" opacity=".85"/>`).join('')}
+  <rect x="${W*.74}" y="${H*.35}" width="${W*.22}" height="${H*.32}" fill="${isFold?'#5a4a6a':'#8a7050'}" rx="3" stroke="${isFold?'#4a3a5a':'#6a5030'}" stroke-width="2"/>
+  <polygon points="${W*.72},${H*.35} ${W*.85},${H*.24} ${W*.98},${H*.35}" fill="${isFold?'#4a3a5a':'#6a5030'}"/>
+  <rect x="${W*.8}" y="${H*.47}" width="${W*.1}" height="${H*.2}" fill="${isFold?'#3a2a4a':'#5a3a18'}" rx="2"/>
+  <circle cx="${W*.823}" cy="${H*.57}" r="${W*.01}" fill="#c8a84b88"/>
+  <rect x="${W*.75}" y="${H*.39}" width="${W*.08}" height="${H*.06}" fill="${isFold?'#8877aa':c.sky}88" stroke="${isFold?'#6a5a8a':'#6a5030'}" stroke-width="1" rx="1"/>
+  ${is99?`<rect x="${W*.05}" y="${H*.42}" width="${W*.2}" height="${H*.1}" fill="#1a2a4a" rx="2" stroke="#2a4a8a" stroke-width="1"/><rect x="${W*.07}" y="${H*.52}" width="${W*.16}" height="${H*.08}" fill="#1a2a4a" rx="2" stroke="#2a4a8a" stroke-width="1"/><rect x="${W*.05}" y="${H*.62}" width="${W*.28}" height="${H*.06}" fill="#2a3a5a" rx="2" stroke="#4a6a9a" stroke-width="1"/><text x="${W*.06}" y="${H*.665}" font-size="5" fill="#88aacc" font-family="monospace">CHEN FOUNDATION MEMORIAL GARDEN</text>`:``}
+  <rect x="${W*.44}" y="${H*.6}" width="${W*.12}" height="${H*.4}" fill="${isFold?'#4a3a5a':'#9a8060'}" rx="2" opacity=".7"/>
+  `;
+}
+
+function drawNeighborhood(W,H,tl) {
+  var c=getTLColors(tl),is99=tl==='2099';
+  return `
+  <rect width="${W}" height="${H*.55}" fill="${is99?'#0a1a2a':c.sky}"/>
+  ${is99?`<ellipse cx="${W*.5}" cy="${H*.3}" rx="${W*.6}" ry="${H*.2}" fill="#1a3a6a" opacity=".4"/>``:`<ellipse cx="${W*.3}" cy="${H*.18}" rx="${W*.18}" ry="${H*.09}" fill="#fff" opacity=".5"/>`}
+  <rect x="0" y="${H*.7}" width="${W}" height="${H*.3}" fill="#6a6860"/>
+  <rect x="0" y="${H*.63}" width="${W}" height="${H*.08}" fill="#9a9888"/>
+  ${[0,1,2,3].map(i=>`<line x1="${W*(i*.28)}" y1="${H*.63}" x2="${W*(i*.28)}" y2="${H*.71}" stroke="#8a8878" stroke-width="1"/>`).join('')}
+  <rect x="${W*.44}" y="${H*.76}" width="${W*.12}" height="${H*.03}" fill="#e8d860" opacity=".6" rx="1"/>
+  ${[{x:0.02,w:0.29,wallCol:c.wall,roofCol:c.floor,doorCol:c.floor},{x:0.36,w:0.28,wallCol:c.wall,roofCol:c.accent+'aa',doorCol:c.floor},{x:0.7,w:0.28,wallCol:c.wall,roofCol:c.floor,doorCol:c.accent+'aa'}].map((h,i)=>`
+    <rect x="${W*h.x}" y="${H*.3}" width="${W*h.w}" height="${H*.34}" fill="${h.wallCol}" stroke="${c.accent}55" stroke-width="1.5"/>
+    <polygon points="${W*h.x},${H*.3} ${W*(h.x+h.w/2)},${H*.1} ${W*(h.x+h.w)},${H*.3}" fill="${h.roofCol}" stroke="${c.accent}44" stroke-width="1"/>
+    <rect x="${W*(h.x+h.w*.65)}" y="${H*.12}" width="${W*.04}" height="${H*.12}" fill="${c.floor}" stroke="${c.accent}22" stroke-width="1"/>
+    <rect x="${W*(h.x+.03)}" y="${H*.34}" width="${W*(h.w*.28)}" height="${H*.14}" fill="${c.sky}cc" stroke="${c.accent}55" stroke-width="1" rx="1"/>
+    <line x1="${W*(h.x+.03+h.w*.14)}" y1="${H*.34}" x2="${W*(h.x+.03+h.w*.14)}" y2="${H*.48}" stroke="${c.accent}44" stroke-width=".8"/>
+    <rect x="${W*(h.x+h.w*.37)}" y="${H*.44}" width="${W*(h.w*.25)}" height="${H*.2}" fill="${h.doorCol}" stroke="${c.accent}55" stroke-width="1" rx="1"/>
+    <circle cx="${W*(h.x+h.w*.59)}" cy="${H*.54}" r="2" fill="${c.accent}aa"/>
+    <rect x="${W*(h.x+h.w*.65)}" y="${H*.34}" width="${W*(h.w*.28)}" height="${H*.14}" fill="${c.sky}cc" stroke="${c.accent}55" stroke-width="1" rx="1"/>
+    ${i===1?`<ellipse cx="${W*(h.x+h.w*.2)}" cy="${H*.65}" rx="${W*.04}" ry="${H*.04}" fill="#cc4488" opacity=".7"/><ellipse cx="${W*(h.x+h.w*.5)}" cy="${H*.64}" rx="${W*.03}" ry="${H*.05}" fill="#44cc44" opacity=".7"/>``:''}
+    ${is99&&i===2?`<rect x="${W*(h.x+.01)}" y="${H*.18}" width="${W*.08}" height="${H*.1}" fill="#1a3a5a" rx="1" stroke="#2a5a8a" stroke-width="1"/>``:''}
+  `).join('')}
+  <ellipse cx="${W*.33}" cy="${H*.5}" rx="${W*.04}" ry="${H*.12}" fill="#4a8040" opacity=".8"/>
+  <ellipse cx="${W*.67}" cy="${H*.5}" rx="${W*.04}" ry="${H*.12}" fill="#4a8040" opacity=".8"/>
+  <rect x="${W*.44}" y="${H*.74}" width="${W*.12}" height="${H*.05}" fill="#e8d060" rx="2" stroke="#a89030" stroke-width="1"/>
+  <text x="${W*.46}" y="${H*.775}" font-size="5.5" fill="#5a4010" font-family="monospace">TOWN →</text>
+  `;
+}
+
+function drawHouseA(W,H,tl) {
+  var c=getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.05}" fill="${c.accent}22"/>
+  <line x1="0" y1="${H*.05}" x2="${W}" y2="${H*.05}" stroke="${c.accent}55" stroke-width="1"/>
+  <rect x="0" y="${H*.78}" width="${W}" height="${H*.22}" fill="${c.floor}"/>
+  <line x1="0" y1="${H*.78}" x2="${W}" y2="${H*.78}" stroke="${c.accent}88" stroke-width="2"/>
+  <rect x="${W*.03}" y="${H*.5}" width="${W*.3}" height="${H*.25}" fill="${c.accent}66" rx="5" stroke="${c.accent}88" stroke-width="1.5"/>
+  <rect x="${W*.03}" y="${H*.42}" width="${W*.3}" height="${H*.1}" fill="${c.accent}44" rx="4"/>
+  <rect x="${W*.01}" y="${H*.44}" width="${W*.05}" height="${H*.3}" fill="${c.accent}77" rx="4"/>
+  <rect x="${W*.35}" y="${H*.6}" width="${W*.12}" height="${H*.15}" fill="${c.floor}cc" rx="2" stroke="${c.accent}66" stroke-width="1"/>
+  <ellipse cx="${W*.41}" cy="${H*.61}" rx="${W*.025}" ry="${H*.02}" fill="#e8d8c0"/>
+  <ellipse cx="${W*.52}" cy="${H*.35}" rx="${W*.06}" ry="${H*.07}" fill="#c8a880"/>
+  <rect x="${W*.46}" y="${H*.42}" width="${W*.12}" height="${H*.22}" fill="#8866aa" rx="4"/>
+  <rect x="${W*.06}" y="${H*.18}" width="${W*.2}" height="${H*.2}" fill="${c.accent}22" rx="2" stroke="${c.accent}55" stroke-width="1"/>
+  <ellipse cx="${W*.13}" cy="${H*.26}" rx="${W*.025}" ry="${H*.03}" fill="#6a5a3a"/>
+  <rect x="${W*.11}" y="${H*.29}" width="${W*.04}" height="${H*.08}" fill="#6a5a3a" rx="1"/>
+  <line x1="${W*.13}" y1="${H*.32}" x2="${W*.18}" y2="${H*.36}" stroke="#6a5a3a" stroke-width="2"/>
+  <text x="${W*.08}" y="${H*.39}" font-size="5" fill="${c.accent}" font-family="monospace">GERALD</text>
+  <rect x="${W*.75}" y="${H*.18}" width="${W*.2}" height="${H*.55}" fill="${c.floor}bb" stroke="${c.accent}77" stroke-width="2" rx="2"/>
+  <circle cx="${W*.83}" cy="${H*.46}" r="${W*.014}" fill="${c.accent}cc"/>
+  <rect x="${W*.82}" y="${H*.48}" width="${W*.02}" height="${H*.03}" fill="#888" rx="1"/>
+  <text x="${W*.76}" y="${H*.65}" font-size="5.5" fill="${c.accent}88" font-family="monospace">LOCKED</text>
+  <rect x="${W*.56}" y="${H*.18}" width="${W*.14}" height="${H*.2}" fill="${c.accent}18" stroke="${c.accent}44" stroke-width="1" rx="2"/>
+  <rect x="0" y="${H*.93}" width="${W}" height="${H*.07}" fill="${c.accent}18"/>
+  `;
+}
+
+function drawHouseB(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H}" fill="#d0e8c8"/>
+  <rect x="0" y="0" width="${W}" height="${H*.05}" fill="#88aa6633"/>
+  <rect x="0" y="${H*.76}" width="${W}" height="${H*.24}" fill="#a0c088"/>
+  <line x1="0" y1="${H*.76}" x2="${W}" y2="${H*.76}" stroke="#6a9050" stroke-width="2"/>
+  <rect x="${W*.04}" y="${H*.3}" width="${W*.32}" height="${H*.45}" fill="#7a9a60" rx="3" stroke="#5a7a40" stroke-width="1.5"/>
+  ${[0,1,2,3].map(i=>`<line x1="${W*(.08+i*.07)}" y1="${H*.32}" x2="${W*(.08+i*.07)}" y2="${H*.72}" stroke="#5a8a40" stroke-width="1.5"/><ellipse cx="${W*(.08+i*.07)}" cy="${H*.7}" rx="${W*.025}" ry="${H*.04}" fill="${['#cc4488','#44cc66','#cc8844','#4488cc'][i]}" opacity=".9"/>`).join('')}
+  <text x="${W*.06}" y="${H*.28}" font-size="6" fill="#4a7a30" font-family="serif" font-style="italic">backwards garden</text>
+  <rect x="${W*.42}" y="${H*.25}" width="${W*.16}" height="${H*.54}" fill="#9988cc" stroke="#7766aa" stroke-width="2.5" rx="2"/>
+  <circle cx="${W*.56}" cy="${H*.53}" r="${W*.012}" fill="#c8a84b"/>
+  <ellipse cx="${W*.5}" cy="${H*.52}" rx="${W*.1}" ry="${H*.2}" fill="#7766aa11"/>
+  <ellipse cx="${W*.5}" cy="${H*.52}" rx="${W*.06}" ry="${H*.12}" fill="#7766aa18"/>
+  <rect x="${W*.63}" y="${H*.2}" width="${W*.32}" height="${H*.28}" fill="#d8f0d0" stroke="#88aa6688" stroke-width="1.5" rx="2"/>
+  <text x="${W*.65}" y="${H*.32}" font-size="5.5" fill="#4a7a30" font-family="monospace">backwards note</text>
+  <text x="${W*.65}" y="${H*.4}" font-size="5" fill="#5a8a40" font-family="monospace">try 1993</text>
+  <ellipse cx="${W*.14}" cy="${H*.75}" rx="${W*.05}" ry="${H*.04}" fill="#8844aa22"/>
+  <ellipse cx="${W*.14}" cy="${H*.75}" rx="${W*.03}" ry="${H*.025}" fill="#9955bb44"/>
+  <ellipse cx="${W*.14}" cy="${H*.75}" rx="${W*.015}" ry="${H*.012}" fill="#aa66ccaa"/>
+  `;
+}
+
+function drawFold(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H}" fill="#d0c8e8"/>
+  <rect x="0" y="0" width="${W}" height="${H*.06}" fill="#6a9a3a33"/>
+  <line x1="0" y1="${H*.06}" x2="${W}" y2="${H*.06}" stroke="#9860cc55" stroke-width="1.5"/>
+  <rect x="0" y="${H*.76}" width="${W}" height="${H*.24}" fill="#9080a0"/>
+  <line x1="0" y1="${H*.76}" x2="${W}" y2="${H*.76}" stroke="#8860aa88" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>`<line x1="${W*(i*.27)}" y1="${H*.76}" x2="${W*(i*.27+.01)}" y2="${H}" stroke="#7a60aa" stroke-width="1" opacity=".4"/>`).join('')}
+  <rect x="${W*.03}" y="${H*.1}" width="${W*.22}" height="${H*.66}" fill="#b8a8d033" rx="3" stroke="#9860bb44" stroke-width="1.5"/>
+  ${[0,1,2,3].map(i=>`<rect x="${W*.03}" y="${H*(.1+i*.16)}" width="${W*.22}" height="${H*.016}" fill="#9860bb88"/>`).join('')}
+  ${[0,1,2,3].map(row=>`${[0,1,2,3].map(col=>{var colors=['#aa3355','#3355aa','#553388','#884433'];return `<rect x="${W*(.035+col*.05)}" y="${H*(.12+row*.16)}" width="${W*.035}" height="${H*.12}" fill="${colors[(row+col)%4]}" rx="1" opacity=".7"/>`;}).join('')}`).join('')}
+  <rect x="${W*.32}" y="${H*.2}" width="${W*.2}" height="${H*.56}" fill="#c0b0d8cc" stroke="#9870bb" stroke-width="2.5" rx="2"/>
+  <rect x="${W*.33}" y="${H*.28}" width="${W*.18}" height="${H*.12}" fill="#a890c888" rx="2"/>
+  <text x="${W*.335}" y="${H*.335}" font-size="6.5" fill="#7a4a9a" font-family="serif">No One's</text>
+  <text x="${W*.345}" y="${H*.355}" font-size="6.5" fill="#7a4a9a" font-family="serif">Room</text>
+  <circle cx="${W*.49}" cy="${H*.52}" r="${W*.012}" fill="#9860bb88"/>
+  <rect x="${W*.64}" y="${H*.18}" width="${W*.3}" height="${H*.48}" fill="#c0b0e0aa" rx="3" stroke="#9060b055" stroke-width="1.5"/>
+  <ellipse cx="${W*.79}" cy="${H*.42}" rx="${W*.12}" ry="${H*.2}" fill="#8844aa18"/>
+  <ellipse cx="${W*.79}" cy="${H*.42}" rx="${W*.07}" ry="${H*.12}" fill="#9955bb22"/>
+  <text x="${W*.66}" y="${H*.28}" font-size="6" fill="#7a4a9a" font-family="monospace">mirror?</text>
+  <rect width="${W}" height="${H}" fill="none" stroke="#9860cc" stroke-width="3" opacity=".3"/>
+  <rect width="${W}" height="${H}" fill="#2a6a1a08"/>
+  `;
+}
+  function drawTown(W,H,tl) {
+  var c = getTLColors(tl);
+  var is99 = tl==='2099';
+  return `
+  <rect width="${W}" height="${H*.55}" fill="${is99?'#0a1a2a':c.sky}"/>
+  ${is99?`<ellipse cx="${W*.5}" cy="${H*.3}" rx="${W*.5}" ry="${H*.2}" fill="#1a3a6a" opacity=".4"/>`:`<ellipse cx="${W*.2}" cy="${H*.15}" rx="${W*.15}" ry="${H*.08}" fill="#fff" opacity=".5"/>`}
+  <rect x="0" y="${H*.72}" width="${W}" height="${H*.28}" fill="#6a6860"/>
+  <rect x="0" y="${H*.67}" width="${W}" height="${H*.06}" fill="#9a9888"/>
+  <rect x="${W*.47}" y="${H*.77}" width="${W*.06}" height="${H*.03}" fill="#e8d860" opacity=".6" rx="1"/>
+  <rect x="${W*.02}" y="${H*.2}" width="${W*.3}" height="${H*.47}" fill="${c.wall}" rx="3" stroke="${c.accent}66" stroke-width="2"/>
+  <rect x="${W*.02}" y="${H*.2}" width="${W*.3}" height="${H*.08}" fill="#c44422dd" rx="3"/>
+  <text x="${W*.04}" y="${H*.265}" font-size="7.5" fill="#fff" font-family="Special Elite, serif">Pete's Diner</text>
+  <rect x="${W*.04}" y="${H*.3}" width="${W*.26}" height="${H*.2}" fill="${c.sky}cc" stroke="${c.accent}55" stroke-width="1" rx="1"/>
+  <rect x="${W*.06}" y="${H*.34}" width="${W*.06}" height="${H*.14}" fill="${c.accent}44" rx="2"/>
+  <rect x="${W*.15}" y="${H*.34}" width="${W*.06}" height="${H*.14}" fill="${c.accent}44" rx="2"/>
+  <rect x="${W*.12}" y="${H*.5}" width="${W*.09}" height="${H*.17}" fill="${c.floor}bb" rx="1" stroke="${c.accent}55" stroke-width="1"/>
+  <rect x="${W*.35}" y="${H*.22}" width="${W*.3}" height="${H*.45}" fill="${c.floor}ee" rx="3" stroke="${c.accent}55" stroke-width="2"/>
+  <rect x="${W*.35}" y="${H*.22}" width="${W*.3}" height="${H*.07}" fill="#7a6040dd" rx="3"/>
+  <text x="${W*.37}" y="${H*.27}" font-size="7" fill="#e8d8a0" font-family="Special Elite, serif">Hardware</text>
+  <rect x="${W*.37}" y="${H*.31}" width="${W*.12}" height="${H*.18}" fill="${c.sky}88" stroke="${c.accent}44" stroke-width="1" rx="1"/>
+  <rect x="${W*.51}" y="${H*.31}" width="${W*.12}" height="${H*.18}" fill="${c.sky}88" stroke="${c.accent}44" stroke-width="1" rx="1"/>
+  <rect x="${W*.44}" y="${H*.5}" width="${W*.08}" height="${H*.17}" fill="${c.floor}cc" rx="1" stroke="${c.accent}44" stroke-width="1"/>
+  <rect x="${W*.68}" y="${H*.2}" width="${W*.3}" height="${H*.47}" fill="#2a2018" rx="3" stroke="#c8a84b88" stroke-width="2"/>
+  <rect x="${W*.68}" y="${H*.2}" width="${W*.3}" height="${H*.08}" fill="#1a1410dd" rx="3"/>
+  <text x="${W*.69}" y="${H*.265}" font-size="7" fill="#c8a84b" font-family="Special Elite, serif">Records</text>
+  <circle cx="${W*.83}" cy="${H*.42}" r="${W*.07}" fill="#111" stroke="#c8a84b55" stroke-width="1"/>
+  <circle cx="${W*.83}" cy="${H*.42}" r="${W*.02}" fill="#333"/>
+  <rect x="${W*.77}" y="${H*.5}" width="${W*.09}" height="${H*.17}" fill="#1a1410" rx="1" stroke="#c8a84b44" stroke-width="1"/>
+  ${is99?`<rect x="${W*.4}" y="${H*.1}" width="${W*.08}" height="${H*.04}" fill="#2a4a8a" rx="3"/>
+    <line x1="${W*.41}" y1="${H*.14}" x2="${W*.39}" y2="${H*.18}" stroke="#2a6aaa" stroke-width="1"/>
+    <line x1="${W*.47}" y1="${H*.14}" x2="${W*.49}" y2="${H*.18}" stroke="#2a6aaa" stroke-width="1"/>
+    <circle cx="${W*.4}" cy="${H*.18}" r="2" fill="#4af" opacity=".6"/>
+    <circle cx="${W*.5}" cy="${H*.18}" r="2" fill="#4af" opacity=".6"/>`:''}
+  `;
+}
+
+function drawDiner(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="${c.wall}"/>
+  <rect x="0" y="0" width="${W}" height="${H*.06}" fill="#c44422aa"/>
+  <line x1="0" y1="${H*.06}" x2="${W}" y2="${H*.06}" stroke="#c44" stroke-width="1.5"/>
+  ${[0,1,2].map(i=>`
+    <line x1="${W*(.18+i*.3)}" y1="0" x2="${W*(.18+i*.3)}" y2="${H*.14}" stroke="#888" stroke-width="1"/>
+    <ellipse cx="${W*(.18+i*.3)}" cy="${H*.15}" rx="${W*.03}" ry="${H*.03}" fill="#ffe8a0" opacity=".9"/>
+    <ellipse cx="${W*(.18+i*.3)}" cy="${H*.15}" rx="${W*.08}" ry="${H*.12}" fill="#ffe8a008"/>
+  `).join('')}
+  <rect x="0" y="${H*.76}" width="${W}" height="${H*.24}" fill="#e8e0d0"/>
+  <line x1="0" y1="${H*.76}" x2="${W}" y2="${H*.76}" stroke="#c44" stroke-width="2"/>
+  ${[0,1,2,3].map(row=>[0,1,2,3].map(col=>`<rect x="${W*(col*.25)}" y="${H*(.76+row*.12)}" width="${W*.25}" height="${H*.12}" fill="${(row+col)%2===0?'#e8e0d0':'#d0c8b8'}" stroke="#c0b8a888" stroke-width=".5"/>`).join('')).join('')}
+  ${[0,1,2].map(i=>`
+    <rect x="${W*(.02+i*.3)}" y="${H*.28}" width="${W*.26}" height="${H*.45}" fill="${c.accent}33" rx="6"/>
+    <rect x="${W*(.04+i*.3)}" y="${H*.3}" width="${W*.22}" height="${H*.18}" fill="${c.floor}88" rx="4"/>
+    <rect x="${W*(.04+i*.3)}" y="${H*.48}" width="${W*.22}" height="${H*.22}" fill="${c.floor}66" rx="4"/>
+    <rect x="${W*(.07+i*.3)}" y="${H*.37}" width="${W*.16}" height="${H*.04}" fill="${c.floor}cc" rx="2"/>
+  `).join('')}
+  <rect x="${W*.55}" y="${H*.14}" width="${W*.43}" height="${H*.62}" fill="${c.accent}22" rx="3" stroke="${c.accent}55" stroke-width="1.5"/>
+  <rect x="${W*.55}" y="${H*.42}" width="${W*.43}" height="${H*.04}" fill="${c.floor}cc" rx="1"/>
+  ${[0,1,2].map(i=>`<circle cx="${W*(.59+i*.12)}" cy="${H*.47}" r="${W*.025}" fill="${c.accent}55" stroke="${c.accent}88" stroke-width="1"/>`).join('')}
+  <ellipse cx="${W*.75}" cy="${H*.28}" rx="${W*.045}" ry="${H*.06}" fill="#c8a880"/>
+  <rect x="${W*.7}" y="${H*.34}" width="${W*.09}" height="${H*.14}" fill="#4466aa" rx="3"/>
+  <rect x="${W*.02}" y="${H*.08}" width="${W*.18}" height="${H*.18}" fill="#c8a060" rx="3" stroke="#a08040" stroke-width="1.5"/>
+  ${[0,1].map(row=>[0,1].map(col=>`<rect x="${W*(.035+col*.08)}" y="${H*(.1+row*.07)}" width="${W*.06}" height="${H*.05}" fill="${['#fffde8','#e8f0ff','#ffe8e8','#e8fff0'][row*2+col]}" rx="1"/>`).join('')).join('')}
+  <rect x="${W*.82}" y="${H*.35}" width="${W*.16}" height="${H*.38}" fill="#c84422" rx="6" stroke="#a03010" stroke-width="2"/>
+  <rect x="${W*.84}" y="${H*.37}" width="${W*.12}" height="${H*.15}" fill="#ffdd8888" rx="3"/>
+  <rect x="${W*.86}" y="${H*.54}" width="${W*.08}" height="${H*.02}" fill="#fff" rx="1" opacity=".6"/>
+  <rect x="${W*.86}" y="${H*.58}" width="${W*.08}" height="${H*.02}" fill="#fff" rx="1" opacity=".4"/>
+  <rect x="${W*.04}" y="${H*.25}" width="${W*.18}" height="${H*.03}" fill="${c.accent}88" rx="1"/>
+  <text x="${W*.045}" y="${H*.275}" font-size="5" fill="#fff" font-family="monospace">Reserved: A. Chen</text>
+  `;
+}
+
+function drawHardware(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="#c0b098"/>
+  <rect x="0" y="0" width="${W}" height="${H*.06}" fill="#a09070"/>
+  ${[0,1,2].map(i=>`
+    <rect x="${W*(.12+i*.3)}" y="${H*.02}" width="${W*.12}" height="${H*.04}" fill="#d0c090" rx="2"/>
+    <rect x="${W*(.13+i*.3)}" y="${H*.055}" width="${W*.1}" height="${H*.015}" fill="#e8d8a0" opacity=".8"/>
+  `).join('')}
+  <rect x="0" y="${H*.78}" width="${W}" height="${H*.22}" fill="#9a9070"/>
+  <line x1="0" y1="${H*.78}" x2="${W}" y2="${H*.78}" stroke="#7a7050" stroke-width="2"/>
+  ${[0,1,2].map(i=>`<line x1="${W*(i*.35)}" y1="${H*.78}" x2="${W*(i*.35)}" y2="${H}" stroke="#7a7050" stroke-width="1" opacity=".4"/>`).join('')}
+  <rect x="${W*.02}" y="${H*.12}" width="${W*.56}" height="${H*.66}" fill="#9a8860" rx="2" stroke="#7a6840" stroke-width="1.5"/>
+  ${[0,1,2,3,4].map(i=>`
+    <rect x="${W*.02}" y="${H*(.12+i*.13)}" width="${W*.56}" height="${H*.022}" fill="#7a6840"/>
+    <rect x="${W*.04}" y="${H*(.14+i*.13)}" width="${W*.08}" height="${H*.1}" fill="${['#c84','#888','#44a','#8a4','#c44'][i]}" rx="2" opacity=".8"/>
+    <rect x="${W*.14}" y="${H*(.15+i*.13)}" width="${W*.06}" height="${H*.09}" fill="${['#888','#c84','#8a4','#444','#88a'][i]}" rx="2" opacity=".8"/>
+    <rect x="${W*.22}" y="${H*(.14+i*.13)}" width="${W*.1}" height="${H*.1}" fill="${['#44a','#888','#c84','#8a4','#444'][i]}" rx="1" opacity=".7"/>
+    <rect x="${W*.35}" y="${H*(.14+i*.13)}" width="${W*.08}" height="${H*.1}" fill="${['#8a4','#44a','#888','#c84','#8aa'][i]}" rx="2" opacity=".8"/>
+    <rect x="${W*.46}" y="${H*(.15+i*.13)}" width="${W*.1}" height="${H*.09}" fill="${['#c44','#8a4','#44a','#888','#c84'][i]}" rx="1" opacity=".7"/>
+  `).join('')}
+  <rect x="${W*.62}" y="${H*.38}" width="${W*.36}" height="${H*.06}" fill="#8a7040" rx="2" stroke="#7a6030" stroke-width="1.5"/>
+  <rect x="${W*.62}" y="${H*.44}" width="${W*.36}" height="${H*.34}" fill="#7a6030" rx="2"/>
+  <ellipse cx="${W*.8}" cy="${H*.25}" rx="${W*.045}" ry="${H*.055}" fill="#c8a880"/>
+  <rect x="${W*.755}" y="${H*.31}" width="${W*.09}" height="${H*.12}" fill="#226688" rx="3"/>
+  <rect x="${W*.72}" y="${H*.2}" width="${W*.07}" height="${H*.09}" fill="#f0e8d0" rx="1" transform="rotate(5 ${W*.755} ${H*.245})"/>
+  <rect x="${W*.63}" y="${H*.14}" width="${W*.18}" height="${H*.22}" fill="#6a5828" rx="3" stroke="#5a4820" stroke-width="1.5"/>
+  ${[0,1,2,3].map(i=>`<rect x="${W*(.65+i*.04)}" y="${H*.16}" width="${W*.025}" height="${H*.08}" fill="#888" rx="1" opacity=".7"/>`).join('')}
+  <rect x="${W*.82}" y="${H*.12}" width="${W*.16}" height="${H*.24}" fill="#c8a060" rx="2" stroke="#a08040" stroke-width="1.5"/>
+  <rect x="${W*.83}" y="${H*.14}" width="${W*.14}" height="${H*.04}" fill="#e8e0c8" rx="1"/>
+  <rect x="${W*.83}" y="${H*.2}" width="${W*.14}" height="${H*.03}" fill="#e8e0c8" rx="1"/>
+  <rect x="${W*.83}" y="${H*.25}" width="${W*.14}" height="${H*.07}" fill="#e8d0a8" rx="1"/>
+  `;
+}
+
+function drawRecordShop(W,H,tl) {
+  var c = getTLColors(tl);
+  return `
+  <rect width="${W}" height="${H}" fill="#1e1810"/>
+  <line x1="0" y1="${H*.07}" x2="${W}" y2="${H*.07}" stroke="#555" stroke-width="1"/>
+  ${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${W*(i*.13+.04)}" cy="${H*.08}" r="2.5" fill="#ffe8a0" opacity="${.5+i*.06}"/>`).join('')}
+  <rect x="0" y="${H*.8}" width="${W}" height="${H*.2}" fill="#141008"/>
+  <line x1="0" y1="${H*.8}" x2="${W}" y2="${H*.8}" stroke="#c8a84b44" stroke-width="1.5"/>
+  <rect x="${W*.02}" y="${H*.18}" width="${W*.58}" height="${H*.62}" fill="#2a2018" rx="3" stroke="#4a3828" stroke-width="1.5"/>
+  ${[0,1,2,3,4,5].map(i=>`
+    <rect x="${W*(.04+i*.09)}" y="${H*.2}" width="${W*.07}" height="${H*.56}" fill="${['#c44422','#4488cc','#44aa44','#aa8820','#8844cc','#cc8840'][i]}44" rx="1" stroke="${['#c44422','#4488cc','#44aa44','#aa8820','#8844cc','#cc8840'][i]}88" stroke-width="1"/>
+    <rect x="${W*(.045+i*.09)}" y="${H*.22}" width="${W*.06}" height="${H*.06}" fill="${['#c44422','#4488cc','#44aa44','#aa8820','#8844cc','#cc8840'][i]}cc" rx="1"/>
+    <rect x="${W*(.045+i*.09)}" y="${H*.3}" width="${W*.06}" height="${H*.06}" fill="${['#4488cc','#44aa44','#aa8820','#8844cc','#cc8840','#c44422'][i]}aa" rx="1"/>
+  `).join('')}
+  <rect x="${W*.03}" y="${H*.74}" width="${W*.56}" height="${H*.04}" fill="#3a3020" rx="1"/>
+  <text x="${W*.25}" y="${H*.77}" font-size="6" fill="#c8a84b88" font-family="monospace" text-anchor="middle">BROWSE ↑</text>
+  <rect x="${W*.63}" y="${H*.08}" width="${W*.35}" height="${H*.72}" fill="#221810" rx="2" stroke="#3a2818" stroke-width="1"/>
+  <rect x="${W*.65}" y="${H*.1}" width="${W*.14}" height="${H*.2}" fill="#c44422aa" rx="2"/>
+  <rect x="${W*.65}" y="${H*.32}" width="${W*.14}" height="${H*.18}" fill="#4488ccaa" rx="2"/>
+  <rect x="${W*.65}" y="${H*.52}" width="${W*.14}" height="${H*.22}" fill="#44aa44aa" rx="2"/>
+  <rect x="${W*.81}" y="${H*.1}" width="${W*.14}" height="${H*.3}" fill="#aa8820aa" rx="2"/>
+  <rect x="${W*.81}" y="${H*.42}" width="${W*.14}" height="${H*.32}" fill="#1a1408" rx="2" stroke="#c8a84b88" stroke-width="1.5"/>
+  <text x="${W*.82}" y="${H*.5}" font-size="5" fill="#c8a84b" font-family="monospace">ALEX CHEN</text>
+  <text x="${W*.82}" y="${H*.56}" font-size="4" fill="#c8a84b88" font-family="monospace">ONE NIGHT ONLY</text>
+  <text x="${W*.82}" y="${H*.62}" font-size="3.5" fill="#c8a84b66" font-family="monospace">ALL TIMELINES</text>
+  <rect x="${W*.6}" y="${H*.25}" width="${W*.02}" height="${H*.55}" fill="#3a2818" rx="1"/>
+  <rect x="${W*.58}" y="${H*.35}" width="${W*.06}" height="${H*.04}" fill="#c8a84b" rx="2"/>
+  <ellipse cx="${W*.7}" cy="${H*.52}" rx="${W*.04}" ry="${H*.05}" fill="#c8a880"/>
+  <rect x="${W*.66}" y="${H*.57}" width="${W*.08}" height="${H*.12}" fill="#442266" rx="3"/>
+  <rect x="${W*.15}" y="${H*.1}" width="${W*.28}" height="${H*.08}" fill="#2a2018" rx="3" stroke="#3a3020" stroke-width="1"/>
+  <circle cx="${W*.2}" cy="${H*.14}" r="${W*.025}" fill="#111" stroke="#555" stroke-width="1"/>
+  <circle cx="${W*.38}" cy="${H*.14}" r="${W*.025}" fill="#111" stroke="#555" stroke-width="1"/>
+  `;
+}
+
+function drawPrehistoric(W,H,tl) {
+  return `
+  <rect width="${W}" height="${H*.5}" fill="#6acc44"/>
+  <rect width="${W}" height="${H*.5}" fill="#88ff4411"/>
+  <ellipse cx="${W*.25}" cy="${H*.12}" rx="${W*.22}" ry="${H*.1}" fill="#fff" opacity=".7"/>
+  <ellipse cx="${W*.7}" cy="${H*.18}" rx="${W*.18}" ry="${H*.08}" fill="#fff" opacity=".6"/>
+  <ellipse cx="${W*.5}" cy="${H*.08}" rx="${W*.15}" ry="${H*.07}" fill="#eeffee" opacity=".5"/>
+  <circle cx="${W*.82}" cy="${H*.12}" r="${W*.06}" fill="#ffee44" opacity=".9"/>
+  <ellipse cx="${W*.82}" cy="${H*.12}" rx="${W*.12}" ry="${H*.1}" fill="#ffee4422"/>
+  <rect x="0" y="${H*.5}" width="${W}" height="${H*.5}" fill="#4a8830"/>
+  <ellipse cx="${W*.3}" cy="${H*.68}" rx="${W*.2}" ry="${H*.06}" fill="#8a6a2a"/>
+  <ellipse cx="${W*.75}" cy="${H*.72}" rx="${W*.18}" ry="${H*.05}" fill="#7a5a1a"/>
+  ${[0,1,2,3,4,5].map(i=>`
+    <ellipse cx="${W*(i*.18+.04)}" cy="${H*.48}" rx="${W*.1}" ry="${H*.28}" fill="#228822" opacity="${.7+i*.04}"/>
+    <ellipse cx="${W*(i*.18+.04)}" cy="${H*.48}" rx="${W*.06}" ry="${H*.22}" fill="#33aa33" opacity=".5"/>
+  `).join('')}
+  ${[0,1,2,3,4].map(i=>`<ellipse cx="${W*(i*.22+.05)}" cy="${H*.65}" rx="${W*.06}" ry="${H*.1}" fill="#3a9930" opacity=".9"/>`).join('')}
+  <rect x="${W*.27}" y="${H*.52}" width="${W*.22}" height="${H*.2}" fill="#c8a050cc" rx="3" stroke="#a08030" stroke-width="1.5"/>
+  <ellipse cx="${W*.38}" cy="${H*.52}" rx="${W*.04}" ry="${H*.02}" fill="#8a6010"/>
+  <ellipse cx="${W*.38}" cy="${H*.5}" rx="${W*.025}" ry="${H*.03}" fill="#ff6600cc"/>
+  <ellipse cx="${W*.38}" cy="${H*.48}" rx="${W*.015}" ry="${H*.025}" fill="#ffaa00cc"/>
+  <ellipse cx="${W*.38}" cy="${H*.47}" rx="${W*.008}" ry="${H*.015}" fill="#ffee44cc"/>
+  <line x1="${W*.33}" y1="${H*.53}" x2="${W*.43}" y2="${H*.53}" stroke="#6a4010" stroke-width="2"/>
+  <line x1="${W*.35}" y1="${H*.52}" x2="${W*.41}" y2="${H*.55}" stroke="#6a4010" stroke-width="2"/>
+  <rect x="${W*.29}" y="${H*.56}" width="${W*.08}" height="${H*.06}" fill="#f0e8c8" rx="1" transform="rotate(-3 ${W*.33} ${H*.59})"/>
+  <rect x="${W*.38}" y="${H*.55}" width="${W*.08}" height="${H*.06}" fill="#e8f0d8" rx="1" transform="rotate(5 ${W*.42} ${H*.58})"/>
+  <ellipse cx="${W*.36}" cy="${H*.42}" rx="${W*.04}" ry="${H*.05}" fill="#c8a880"/>
+  <rect x="${W*.32}" y="${H*.47}" width="${W*.08}" height="${H*.11}" fill="#4488cc" rx="3"/>
+  <line x1="${W*.4}" y1="${H*.49}" x2="${W*.47}" y2="${H*.43}" stroke="#c8a880" stroke-width="2.5"/>
+  <ellipse cx="${W*.7}" cy="${H*.48}" rx="${W*.1}" ry="${H*.16}" fill="#8a7040" opacity=".9"/>
+  <ellipse cx="${W*.78}" cy="${H*.38}" rx="${W*.06}" ry="${H*.08}" fill="#9a8050"/>
+  <circle cx="${W*.81}" cy="${H*.36}" r="2.5" fill="#ff4400"/>
+  <circle cx="${W*.81}" cy="${H*.36}" r="1" fill="#000"/>
+  <rect x="${W*.65}" y="${H*.58}" width="${W*.06}" height="${H*.025}" fill="#cc4444" rx="1"/>
+  <path d="M ${W*.62} ${H*.52} Q ${W*.55} ${H*.48} ${W*.5} ${H*.55}" stroke="#8a7040" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <line x1="${W*.68}" y1="${H*.62}" x2="${W*.65}" y2="${H*.72}" stroke="#7a6030" stroke-width="3"/>
+  <line x1="${W*.74}" y1="${H*.62}" x2="${W*.77}" y2="${H*.72}" stroke="#7a6030" stroke-width="3"/>
+  <rect x="${W*.04}" y="${H*.55}" width="${W*.2}" height="${H*.15}" fill="#8a8070" rx="3" stroke="#6a6050" stroke-width="1.5"/>
+  <text x="${W*.05}" y="${H*.625}" font-size="5" fill="#4a4030" font-family="monospace">STRANDED</text>
+  <text x="${W*.05}" y="${H*.655}" font-size="5" fill="#4a4030" font-family="monospace">BUT FINE</text>
+  <text x="${W*.05}" y="${H*.685}" font-size="4.5" fill="#4a4030" font-family="monospace">-A.C.</text>
+  <ellipse cx="${W*.14}" cy="${H*.74}" rx="${W*.08}" ry="${H*.05}" fill="#0033aa15"/>
+  <ellipse cx="${W*.14}" cy="${H*.74}" rx="${W*.05}" ry="${H*.033}" fill="#2255cc25"/>
+  <ellipse cx="${W*.14}" cy="${H*.74}" rx="${W*.03}" ry="${H*.02}" fill="#4488ff50"/>
+  <ellipse cx="${W*.14}" cy="${H*.74}" rx="${W*.015}" ry="${H*.01}" fill="#88aaffaa"/>
+  <ellipse cx="${W*.88}" cy="${H*.32}" rx="${W*.06}" ry="${H*.015}" fill="#44cc88" opacity=".6"/>
+  <ellipse cx="${W*.88}" cy="${H*.3}" rx="${W*.07}" ry="${H*.012}" fill="#44cc88" opacity=".5"/>
+  <ellipse cx="${W*.88}" cy="${H*.32}" rx="${W*.015}" ry="${H*.04}" fill="#226644" opacity=".7"/>
+  <path d="M ${W*.25} ${H*.36} Q ${W*.27} ${H*.3} ${W*.25} ${H*.26}" stroke="#88aa4455" stroke-width="1" fill="none"/>
+  <path d="M ${W*.28} ${H*.34} Q ${W*.3} ${H*.28} ${W*.28} ${H*.24}" stroke="#88aa4455" stroke-width="1" fill="none"/>
+  `;
+}
+
+function defaultBg(W,H) {
+  return `<rect width="${W}" height="${H}" fill="#e8e0d0"/>`;
+}
+
+// ═══════════════════════════════
+//  INVENTORY / CLUE UI
+// ═══════════════════════════════
+function toggleInventory() {
+  var el = document.getElementById('inventory-overlay');
+  el.classList.toggle('open');
+  if(el.classList.contains('open')) renderInventory();
+}
+function renderInventory() {
+  var grid = document.getElementById('inv-grid');
+  grid.innerHTML = '';
+  if(P.inventory.length === 0) {
+    grid.innerHTML = '<div class="inv-empty">Nothing yet. Go look in some drawers.</div>';
+    return;
+  }
+  P.inventory.forEach(function(id) {
+    var item = ITEMS[id];
+    if(!item) return;
+    var div = document.createElement('div');
+    div.className = 'inv-item' + (item.usable ? ' usable' : '');
+    div.innerHTML = `<span class="inv-item-icon">${item.icon}</span><span class="inv-item-name">${item.name}</span>`;
+    div.onclick = function() {
+      toggleInventory();
+      narr(`<b>${item.name}</b> ${item.icon}<br><br><i>${item.desc}</i>${item.usable ? '<br><br><b>This item can be used.</b> It\'s in your choices when relevant.' : ''}`);
+      choices([]);
+    };
+    grid.appendChild(div);
+  });
+}
+
+function toggleClues() {
+  var el = document.getElementById('clue-overlay');
+  el.classList.toggle('open');
+  if(el.classList.contains('open')) renderClues();
+}
+function renderClues() {
+  var list = document.getElementById('clue-list');
+  list.innerHTML = '';
+  if(P.clues.length === 0) {
+    list.innerHTML = '<div class="clue-entry">Nothing yet. Look around.</div>';
+    return;
+  }
+  P.clues.forEach(function(clue) {
+    var div = document.createElement('div');
+    div.className = 'clue-entry';
+    div.textContent = clue;
+    list.appendChild(div);
+  });
+}
+
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2800);
+}
+
+// ═══════════════════════════════
+//  ENDING
+// ═══════════════════════════════
+function showEnding() {
+  var screen = document.getElementById('screen-game');
+  screen.innerHTML = `
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;background:#1a1410;overflow-y:auto;">
+    <div style="font-size:3rem;margin-bottom:16px">🔮</div>
+    <div style="font-family:'Special Elite',cursive;color:#c8a84b;font-size:1.6rem;margin-bottom:12px;">The End</div>
+    <div style="font-family:'Lora',serif;font-style:italic;color:#d0c0a8;font-size:.92rem;line-height:1.8;max-width:400px;margin-bottom:20px;">
+      The snow globe brings ${pname()} and Alex back. The house. The right year. Sunlight through the window.<br><br>
+      "Shower first," Alex says immediately. "Then I want to tell you everything."<br><br>
+      ${P.name} — ${P.skill==='lockpick'?'the one who opens things':P.skill==='humor'?'the funniest person in several timelines':P.skill==='fixer'?'the one who fixes things':'the scientist'} — found the person who got lost, the person who wasn't supposed to be found, the person who left notes everywhere.<br><br>
+      Gerald is still in the Cretaceous. Probably still fine. Definitely still dignified.<br><br>
+      The snow globe sits on the coffee table. The snow falls upward, slowly, like it knows.<br><br>
+      Alex made coffee.
+    </div>
+    <div style="font-family:'Courier Prime',monospace;color:#6a5a4a;font-size:.72rem;margin-bottom:24px;border-top:1px solid #3a2a1a;padding-top:16px;">
+      Clues found: ${P.clues.length} • Items collected: ${P.inventory.length} • Mysteries solved: ${P.solvedMysteries.length}
+    </div>
+    <button onclick="location.reload()" style="font-family:'Special Elite',cursive;background:#c8a84b;color:#1a1410;border:none;padding:12px 28px;font-size:.95rem;cursor:pointer;border-radius:4px;">Play Again</button>
+  </div>`;
+}
+
+document.getElementById('inventory-overlay').addEventListener('click', function(e) {
+  if(e.target === this) toggleInventory();
+});
+document.getElementById('clue-overlay').addEventListener('click', function(e) {
+  if(e.target === this) toggleClues();
+});
+</script>
+</body>
+</html>
